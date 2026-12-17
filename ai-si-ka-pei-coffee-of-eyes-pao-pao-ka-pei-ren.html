@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>愛思咖啡 COFFEE OF EYES｜跑跑咖啡人</title>
+<style>
+:root{
+  --bg:#120b07; --bg2:#1d120b; --card:#241710; --card2:#2e1d12;
+  --ink:#f5ead9; --muted:#c9b299; --gold:#d9a84e; --gold2:#f0c877;
+  --line:#4a3220; --ok:#8fd18b; --bad:#ff9d8a; --accent:#b5651d;
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 50% -120px,#3a2412 0,var(--bg) 62%);
+  color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
+.brandbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brandmark{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);
+  display:grid;place-items:center;background:#2a1a0e;flex:none}
+.brandbar .bname{font-weight:800;letter-spacing:.06em}
+.brandbar .ben{color:var(--gold2);font-size:.78rem;letter-spacing:.28em}
+.cloud-tag{margin-left:auto;font-size:.78rem;color:var(--muted);border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;background:rgba(0,0,0,.25)}
+.cloud-tag.ok{color:var(--ok);border-color:#3d5a34}
+.hero{text-align:center;padding:18px 6px 6px}
+.hero .kicker{color:var(--gold2);letter-spacing:.34em;font-size:.8rem}
+.hero h1{margin:6px 0 2px;font-size:clamp(2rem,7vw,3.4rem);line-height:1.12;
+  background:linear-gradient(180deg,#ffe9bb,var(--gold) 70%);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.hero .en{letter-spacing:.42em;color:var(--muted);font-size:.85rem}
+.hero .slogan{margin-top:10px;color:var(--ink);font-size:1.02rem}
+.hero .sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 4px}
+.strip .cell{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:10px 8px;text-align:center}
+.strip .v{font-size:1.3rem;font-weight:800;color:var(--gold2);line-height:1.2;word-break:break-all}
+.strip .l{font-size:.76rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:16px 0 14px;flex-wrap:wrap}
+.tabs button{flex:1 1 120px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:10px 6px;font-weight:700}
+.tabs button.on{background:linear-gradient(180deg,#e8bc6a,var(--gold));color:#2a1a05;border-color:var(--gold)}
+section.page{display:none}
+section.page.on{display:block}
+h2.sec{font-size:1.12rem;margin:20px 2px 10px;color:var(--gold2)}
+h2.sec small{color:var(--muted);font-weight:400;font-size:.82rem;margin-left:8px}
+.pickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pick{border:2px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));
+  border-radius:var(--radius);color:var(--ink);padding:12px 10px;text-align:center;position:relative}
+.pick.on{border-color:var(--gold);box-shadow:0 0 0 2px rgba(217,168,78,.35),0 8px 22px rgba(0,0,0,.4)}
+.pick .art{height:74px;display:grid;place-items:center}
+.pick .nm{font-weight:800;margin-top:4px}
+.pick .sk{font-size:.78rem;color:var(--gold2);margin-top:2px;line-height:1.45}
+.pick .ds{font-size:.76rem;color:var(--muted);line-height:1.5;margin-top:4px}
+.pick .badge{position:absolute;top:8px;right:8px;font-size:.68rem;color:#2a1a05;background:var(--gold);
+  border-radius:999px;padding:2px 8px;font-weight:800;display:none}
+.pick.on .badge{display:block}
+.stageart{height:74px;border-radius:10px;position:relative;overflow:hidden;margin-bottom:6px}
+.stageart i{position:absolute;left:0;right:0;bottom:0;height:16px;background:rgba(0,0,0,.35)}
+.stageart b{position:absolute;border-radius:50%}
+.gamebox{position:relative;margin-top:18px;border:2px solid var(--line);border-radius:20px;
+  background:#000;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.hud{border-radius:18px 18px 0 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#1a1009;
+  padding:8px 10px;border-bottom:1px solid var(--line);font-size:.85rem}
+.hud .stat{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+  padding:4px 10px;white-space:nowrap}
+.hud .stat b{color:var(--gold2);font-size:1rem}
+.hud .comboHot b{color:#ffb347}
+.hud .spacer{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;
+  min-width:44px;padding:6px 10px;font-weight:700}
+.stage-wrap{position:relative;line-height:0}
+canvas#game{width:100%;height:auto;display:block;touch-action:none;background:#20130b;border-radius:0 0 18px 18px}
+.overlay{position:absolute;left:0;right:0;top:-54px;bottom:-98px;z-index:5;
+  display:none;place-items:center;line-height:1.5;
+  background:rgba(10,5,2,.62);padding:16px;text-align:center;border-radius:20px}
+.overlay.on{display:grid}
+.overlay .panel{max-width:520px;width:100%;background:rgba(32,19,10,.94);border:1px solid var(--gold);
+  border-radius:18px;padding:20px 18px;box-shadow:0 16px 40px rgba(0,0,0,.55);max-height:100%;overflow:auto}
+.overlay h3{margin:0 0 6px;font-size:1.5rem;color:var(--gold2)}
+.overlay p{color:var(--muted);margin:6px 0;font-size:.92rem}
+.bigbtn{display:inline-block;border:none;border-radius:999px;padding:13px 34px;font-weight:900;
+  font-size:1.1rem;color:#2a1a05;background:linear-gradient(180deg,#f4d18a,var(--gold));
+  box-shadow:0 8px 20px rgba(217,168,78,.35);margin:8px 4px 2px}
+.ghostbtn{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:11px 22px;
+  font-weight:800;color:var(--gold2);background:transparent;margin:8px 4px 2px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.result-grid .cell{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:8px 4px}
+.result-grid .v{font-size:1.25rem;font-weight:900;color:var(--gold2)}
+.result-grid .l{font-size:.74rem;color:var(--muted)}
+.newrecord{color:#ffd97a;font-weight:900}
+.settle{text-align:left;font-size:.88rem;color:var(--muted);background:rgba(0,0,0,.3);
+  border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.settle div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.settle b{color:var(--gold2)}
+.controls{display:flex;gap:10px;align-items:stretch;margin-top:12px}
+.controls .cluster{display:flex;gap:10px}
+.controls .spacer{flex:1}
+.cbtn{border:2px solid var(--line);background:linear-gradient(180deg,var(--card2),var(--card));
+  color:var(--ink);border-radius:16px;min-width:64px;min-height:64px;font-size:1.05rem;font-weight:800;
+  padding:8px 10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cbtn small{display:block;font-size:.66rem;color:var(--muted);font-weight:400;white-space:nowrap}
+.cbtn:active,.cbtn.held{border-color:var(--gold);background:#3d2812}
+.cbtn.jump{min-width:92px;background:linear-gradient(180deg,#e8bc6a,var(--gold));color:#2a1a05;border-color:var(--gold)}
+.cbtn.jump small{color:#5a3d10}
+.cbtn:disabled{opacity:.45}
+.hint{color:var(--muted);font-size:.84rem;line-height:1.65}
+.panel-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.panel-card h3{margin:0 0 8px;color:var(--gold2)}
+.banner{border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;
+  background:#221407;color:var(--muted);font-size:.9rem;line-height:1.7;margin-bottom:14px}
+.banner.ok{border-color:#3d5a34}
+.banner b{color:var(--ink)}
+.nickrow{display:flex;gap:10px;flex-wrap:wrap}
+.nickrow input{flex:1 1 200px;background:#150d07;border:1px solid var(--line);border-radius:12px;
+  color:var(--ink);padding:12px 14px;min-height:48px}
+.nickrow button{border:none;border-radius:12px;padding:12px 22px;font-weight:900;color:#2a1a05;
+  background:linear-gradient(180deg,#f4d18a,var(--gold))}
+.bar{height:10px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold2));border-radius:999px}
+.task{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
+.task:first-of-type{border-top:none}
+.task .info{flex:1;min-width:0}
+.task .tn{font-weight:800}
+.task .td{font-size:.8rem;color:var(--muted)}
+.task .tp{font-weight:900;color:var(--gold2);white-space:nowrap}
+.task .done{color:var(--ok);font-weight:900;white-space:nowrap}
+.rewardgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.reward{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:rgba(0,0,0,.22)}
+.reward .rn{font-weight:900;font-size:1.02rem}
+.reward .rc{color:var(--gold2);font-weight:900;margin:4px 0}
+.reward p{color:var(--muted);font-size:.83rem;line-height:1.6;margin:5px 0}
+.reward button{width:100%;border:none;border-radius:10px;padding:11px;font-weight:900;margin-top:8px;
+  color:#2a1a05;background:linear-gradient(180deg,#f4d18a,var(--gold))}
+.reward button:disabled{background:#3a2a1a;color:var(--muted);cursor:not-allowed}
+.coupon{border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;margin-top:10px;background:rgba(0,0,0,.25)}
+.coupon .code{font-family:ui-monospace,Menlo,monospace;font-size:1.08rem;color:var(--gold2);font-weight:800;letter-spacing:.06em}
+.coupon .meta{font-size:.8rem;color:var(--muted);line-height:1.6}
+.boardtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.boardtabs button{flex:1 1 100px;border:1px solid var(--line);background:var(--card);color:var(--muted);
+  border-radius:999px;padding:9px 6px;font-weight:700}
+.boardtabs button.on{background:var(--gold);color:#2a1a05;border-color:var(--gold)}
+table.board{width:100%;border-collapse:collapse;font-size:.95rem}
+table.board th,table.board td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+table.board th{color:var(--muted);font-size:.8rem}
+table.board td.num,table.board th.num{text-align:right}
+table.board tr.me td{background:rgba(217,168,78,.13);color:var(--gold2);font-weight:800}
+.rank1{color:#ffd97a;font-weight:900}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;line-height:1.7}
+.kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;
+  padding:1px 8px;background:#150d07;font-size:.85em;color:var(--gold2)}
+.helpgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.helpgrid .panel-card{margin:0}
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px;line-height:1.8}
+.toast{position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translateX(-50%) translateY(20px);background:#2e1d12;color:var(--ink);border:1px solid var(--gold);
+  border-radius:999px;padding:11px 20px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;
+  max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:720px){
+  .pickgrid{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:repeat(2,1fr)}
+  .controls{flex-wrap:wrap}
+  .controls .spacer{display:none}
+  .controls .cluster{flex:1}
+  .controls .cluster .cbtn{flex:1;min-width:0}
+  .hud{font-size:.72rem;gap:4px;padding:7px 8px}
+  .hud .stat{padding:3px 6px}
+  .hud .stat b{font-size:.86rem}
+  .iconbtn{min-width:0;padding:5px 8px}
+  .overlay{padding:8px}
+  .overlay .panel{padding:12px 12px}
+  .overlay h3{font-size:1.18rem;margin-bottom:2px}
+  .overlay p{font-size:.82rem;margin:4px 0}
+  .result-grid{gap:6px;margin:8px 0}
+  .result-grid .cell{padding:5px 2px}
+  .result-grid .v{font-size:1.02rem}
+  .settle{font-size:.78rem;padding:7px 10px;margin:7px 0}
+  .bigbtn{padding:10px 24px;font-size:1rem;margin-top:5px}
+  .ghostbtn{padding:8px 14px;margin-top:5px;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brandbar">
+    <div class="brandmark" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9.5" fill="#8a5a2b" transform="rotate(18 12 12)"/><path d="M9 3.5c4 3-2 5.5 1.5 8.5S13 18 15 20.5" stroke="#3a2110" stroke-width="1.8" fill="none" transform="rotate(18 12 12)"/></svg>
+    </div>
+    <div>
+      <div class="bname">愛思咖啡</div>
+      <div class="ben">COFFEE OF EYES</div>
+    </div>
+    <span class="cloud-tag" id="cloudTag">雲端連線確認中…</span>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">原 創 橫 向 跑 酷</div>
+    <h1>跑跑咖啡人</h1>
+    <div class="en">COFFEE RUNNER</div>
+    <div class="slogan">尋你所愛，愛你所思。</div>
+    <div class="sub">跳過麻布袋、滑過招牌，收集咖啡豆與金幣，越跑越快——你能跑多遠？</div>
+  </div>
+
+  <div class="strip">
+    <div class="cell"><div class="v" id="stripBest">0</div><div class="l">個人最高分</div></div>
+    <div class="cell"><div class="v" id="stripPoints">0</div><div class="l">可用會員積分</div></div>
+    <div class="cell"><div class="v" id="stripName">未設定</div><div class="l">會員暱稱</div></div>
+    <div class="cell"><div class="v" id="stripToday">0/100</div><div class="l">今日積分（上限）</div></div>
+  </div>
+
+  <nav class="tabs" aria-label="主要分頁">
+    <button type="button" data-page="game" class="on">開始跑酷</button>
+    <button type="button" data-page="member">會員中心</button>
+    <button type="button" data-page="board">排行榜</button>
+    <button type="button" data-page="help">玩法說明</button>
+  </nav>
+
+  <!-- ============ GAME ============ -->
+  <section class="page on" id="page-game">
+    <h2 class="sec">1．選擇角色<small>每位角色都有專屬技能，按「技能」鍵施放</small></h2>
+    <div class="pickgrid" id="charGrid"></div>
+
+    <h2 class="sec">2．選擇關卡<small>場景、障礙與速度各不相同，分數倍率也不同</small></h2>
+    <div class="pickgrid" id="stageGrid"></div>
+
+    <div class="gamebox" id="gameBox">
+      <div class="hud" aria-live="off">
+        <span class="stat">分數 <b id="hudScore">0</b></span>
+        <span class="stat">距離 <b id="hudDist">0</b> m</span>
+        <span class="stat">咖啡豆 <b id="hudBeans">0</b></span>
+        <span class="stat">金幣 <b id="hudCoins">0</b></span>
+        <span class="stat" id="hudComboWrap">Combo <b id="hudCombo">×0</b></span>
+        <span class="stat" id="hudBuff" style="display:none"></span>
+        <span class="spacer"></span>
+        <button type="button" class="iconbtn" id="btnSound" aria-label="音效開關">音效開</button>
+        <button type="button" class="iconbtn" id="btnPause" aria-label="暫停或繼續">暫停</button>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="game" width="960" height="540" aria-label="跑跑咖啡人遊戲畫面"></canvas>
+
+        <div class="overlay on" id="ovStart">
+          <div class="panel">
+            <h3 id="ovStartTitle">準備出發！</h3>
+            <p id="ovStartDesc"></p>
+            <p>跳躍躲地面障礙、滑行鑽過頭頂障礙，左右移動調整位置。<br>
+            連續收集咖啡豆累積 Combo，分數倍率一路往上衝！</p>
+            <button type="button" class="bigbtn" id="btnStart">開始奔跑</button>
+            <p class="hint" style="margin-top:10px">手機：滑動或按下方按鈕　·　鍵盤：<span class="kbd">↑</span> 跳　<span class="kbd">↓</span> 滑　<span class="kbd">←</span><span class="kbd">→</span> 移動　<span class="kbd">X</span> 技能</p>
+          </div>
+        </div>
+
+        <div class="overlay" id="ovPause">
+          <div class="panel">
+            <h3>休息一下，喝口咖啡</h3>
+            <p>遊戲已暫停。</p>
+            <button type="button" class="bigbtn" id="btnResume">繼續奔跑</button>
+            <button type="button" class="ghostbtn" id="btnQuit">結束本局</button>
+          </div>
+        </div>
+
+        <div class="overlay" id="ovOver">
+          <div class="panel">
+            <h3 id="ovOverTitle">本局結算</h3>
+            <div class="newrecord" id="ovRecord" style="display:none">新紀錄！打破個人最高分</div>
+            <div class="result-grid">
+              <div class="cell"><div class="v" id="rScore">0</div><div class="l">遊戲分數</div></div>
+              <div class="cell"><div class="v" id="rDist">0 m</div><div class="l">奔跑距離</div></div>
+              <div class="cell"><div class="v" id="rBest">0</div><div class="l">個人最高</div></div>
+            </div>
+            <p id="rDetail" style="margin:2px 0 6px"></p>
+            <div class="settle" id="rSettle"></div>
+            <p id="rCloud" style="font-size:.84rem"></p>
+            <button type="button" class="bigbtn" id="btnAgain">再跑一次</button>
+            <button type="button" class="ghostbtn" id="btnShare">複製成績分享文</button>
+            <button type="button" class="ghostbtn" id="btnToBoard">看排行榜</button>
+            <button type="button" class="ghostbtn" id="btnChange">換角色／關卡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="觸控操作">
+      <div class="cluster">
+        <button type="button" class="cbtn" id="btnLeft" aria-label="向左移動">◀<small>左移</small></button>
+        <button type="button" class="cbtn" id="btnRight" aria-label="向右移動">▶<small>右移</small></button>
+      </div>
+      <div class="spacer"></div>
+      <div class="cluster">
+        <button type="button" class="cbtn" id="btnSlide" aria-label="滑行">滑行<small>鑽過去</small></button>
+        <button type="button" class="cbtn" id="btnSkill" aria-label="施放技能">技能<small id="skillName">—</small></button>
+        <button type="button" class="cbtn jump" id="btnJump" aria-label="跳躍">跳躍<small>跳起來</small></button>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:10px">
+      操作：<span class="kbd">↑</span>/<span class="kbd">W</span>/<span class="kbd">空白鍵</span> 跳躍（咖啡豆小兵可二段跳）·
+      <span class="kbd">↓</span>/<span class="kbd">S</span> 滑行 ·
+      <span class="kbd">←</span><span class="kbd">→</span>/<span class="kbd">A</span><span class="kbd">D</span> 左右移動 ·
+      <span class="kbd">X</span>/<span class="kbd">J</span> 技能 ·
+      <span class="kbd">P</span> 暫停。手機也可直接在畫面上滑動（上跳、下滑、左右移），輕點畫面跳躍。
+    </p>
+  </section>
+
+  <!-- ============ MEMBER ============ -->
+  <section class="page" id="page-member">
+    <div class="banner" id="cloudBanner">雲端連線確認中…</div>
+
+    <div class="panel-card">
+      <h3>會員暱稱</h3>
+      <p class="hint" id="mcSub">設定暱稱後建立雲端會員，玩遊戲累積會員積分換咖啡獎勵。暱稱會公開顯示在排行榜，請勿填寫真實姓名、電話等個人資料。</p>
+      <form class="nickrow" id="nickForm">
+        <input id="nickInput" type="text" maxlength="16" placeholder="輸入暱稱（最多 16 字）" autocomplete="off" aria-label="會員暱稱">
+        <button type="submit" id="nickSave">儲存暱稱</button>
+      </form>
+      <p class="hint" id="nickMsg" style="margin-top:8px"></p>
+      <div class="strip" style="margin:12px 0 0">
+        <div class="cell"><div class="v" id="mcPoints">0</div><div class="l">可用積分</div></div>
+        <div class="cell"><div class="v" id="mcTotal">0</div><div class="l">累積獲得積分</div></div>
+        <div class="cell"><div class="v" id="mcGames">0</div><div class="l">累計場次</div></div>
+        <div class="cell"><div class="v" id="mcBest">0</div><div class="l">個人最高分</div></div>
+      </div>
+    </div>
+
+    <div class="panel-card" id="tasksCard"></div>
+
+    <div class="panel-card">
+      <h3>積分兌換咖啡獎勵</h3>
+      <p class="hint">兌換會立即扣除積分、產生專屬序號並寫入雲端（coupons）。到愛思咖啡攤位／活動現場出示序號核銷，每組序號只能使用一次。</p>
+      <div class="rewardgrid" id="rewardGrid" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel-card">
+      <h3>我的兌換券</h3>
+      <div id="myCoupons"><div class="empty">還沒有兌換券。累積積分後到上方兌換第一張吧！</div></div>
+    </div>
+  </section>
+
+  <!-- ============ BOARD ============ -->
+  <section class="page" id="page-board">
+    <div class="panel-card">
+      <h3>排行榜</h3>
+      <p class="hint" id="boardHint">雲端排行榜（Supabase）：依各會員在期間內的單局最高分排序，只顯示公開暱稱。</p>
+      <div class="boardtabs" id="boardTabs">
+        <button type="button" data-board="today" class="on">今日最高分</button>
+        <button type="button" data-board="week">本週最高分</button>
+        <button type="button" data-board="all">累積最高分</button>
+        <button type="button" data-board="points">會員積分榜</button>
+      </div>
+      <div id="boardBody"><div class="empty">載入中…</div></div>
+      <div style="text-align:center;margin-top:12px">
+        <button type="button" class="ghostbtn" id="btnBoardRefresh">重新整理排行榜</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HELP ============ -->
+  <section class="page" id="page-help">
+    <div class="helpgrid">
+      <div class="panel-card">
+        <h3>怎麼玩</h3>
+        <p class="hint">角色會自動向前奔跑，速度隨距離逐漸加快。<br>
+        · 地面障礙（麻布袋、烘豆機、桌椅、石燈籠）→ <b>跳躍</b>越過<br>
+        · 頭頂障礙（樹枝、管線、招牌、竹簾）→ <b>滑行</b>鑽過，跳起來反而會撞到<br>
+        · <b>左右移動</b>調整站位，搶豆子或拉開與障礙的距離<br>
+        · 撞上障礙即結束（有護盾可擋一次）</p>
+      </div>
+      <div class="panel-card">
+        <h3>收集與 Combo</h3>
+        <p class="hint">咖啡豆 +10 分、金幣 +30 分。連續收集不中斷，Combo 一路累積：每 10 連擊分數倍率 +0.5（最高 ×3）。太久沒收集 Combo 會歸零，撞到障礙（護盾擋下時）Combo 減半。距離也會持續計分，跑越遠分越高。</p>
+      </div>
+      <div class="panel-card">
+        <h3>特殊道具</h3>
+        <p class="hint">· <b>磁鐵</b>：6 秒內自動吸入附近豆子與金幣<br>
+        · <b>護盾</b>：抵擋一次碰撞<br>
+        · <b>黃金星</b>：6 秒內所有得分 ×2<br>
+        道具會隨機出現在跑道上，記得跳起來拿高處的。</p>
+      </div>
+      <div class="panel-card">
+        <h3>角色技能</h3>
+        <p class="hint" id="helpChars"></p>
+      </div>
+      <div class="panel-card">
+        <h3>四大關卡</h3>
+        <p class="hint" id="helpStages"></p>
+      </div>
+      <div class="panel-card">
+        <h3>積分與兌換</h3>
+        <p class="hint">遊戲分數與會員積分分開計算：每 100 分遊戲分數 = 1 積分，每日首次完成一局額外 +20，完成每日任務再加分，每日積分上限 100。積分可在「會員中心」兌換咖啡試喝、濾掛優惠券、咖啡豆折價券等獎勵，序號寫入雲端、核銷後不可重複使用。</p>
+      </div>
+      <div class="panel-card">
+        <h3>會員與雲端</h3>
+        <p class="hint">本遊戲串接 Supabase 雲端（暱稱會員）：暱稱、遊戲紀錄、排行榜與兌換序號會同步到雲端，本機也保留一份；雲端連不上時自動改用本機模式，恢復後補上傳。暱稱會員沒有密碼、不是正式登入，分數未經伺服器驗證，請勿在暱稱填寫個人資料。</p>
+      </div>
+      <div class="panel-card">
+        <h3>操作一覽</h3>
+        <p class="hint">鍵盤：<span class="kbd">↑</span><span class="kbd">W</span><span class="kbd">空白鍵</span> 跳 ·
+        <span class="kbd">↓</span><span class="kbd">S</span> 滑 ·
+        <span class="kbd">←</span><span class="kbd">→</span><span class="kbd">A</span><span class="kbd">D</span> 移動 ·
+        <span class="kbd">X</span><span class="kbd">J</span> 技能 ·
+        <span class="kbd">P</span> 暫停 · <span class="kbd">Enter</span> 開始／再跑一次<br>
+        手機：畫面滑動（上跳、下滑、左右移）、輕點跳躍，或用畫面下方按鈕（左右可長按）。</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    愛思咖啡 COFFEE OF EYES｜尋你所愛，愛你所思。<br>
+    讓一杯咖啡，成為生活裡值得停留的片刻。
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>\"']/g,function(ch){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch];});}
+function clamp(v,a,b){return v<a?a:(v>b?b:v);}
+function rand(a,b){return a+Math.random()*(b-a);}
+function fmt(n){return Math.floor(n).toLocaleString("zh-TW");}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.className="toast on";
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.className="toast";},2600);}
+
+/* ================= data: characters & stages ================= */
+var CHARACTERS=[
+ {id:"soldier",name:"咖啡豆小兵",skillName:"二段跳",skill:"被動：空中可再跳一次（二段跳）；技能鍵＝高跳躍，輕鬆越過高障礙。冷卻 5 秒。",
+  desc:"元氣滿滿的莊園新兵，彈跳力一流。",body:"#a06a35",dark:"#6e421c",accent:"#c0392b",skin:"#f2c894",cd:5},
+ {id:"master",name:"手沖大師",skillName:"水幕護盾",skill:"開局自帶護盾、滑行更久更低；技能鍵＝張開水幕護盾擋一次碰撞。冷卻 12 秒。",
+  desc:"沉穩專注，水流如幕，攻守兼備。",body:"#4a3226",dark:"#2c1c12",accent:"#d9a84e",skin:"#eec39a",cd:12},
+ {id:"geisha",name:"黃金藝伎",skillName:"黃金時刻",skill:"收集得分 ×2、Combo 維持更久；技能鍵＝黃金時刻 5 秒磁鐵吸豆。冷卻 14 秒。",
+  desc:"藝伎咖啡的化身，金光閃閃的得分王。",body:"#d9a84e",dark:"#a87a28",accent:"#c2185b",skin:"#f7d7ae",cd:14},
+ {id:"jack",name:"烘豆師 Jack",skillName:"烘豆衝刺",skill:"技能鍵＝烘豆衝刺 1.6 秒，無敵並撞碎障礙得分。冷卻 9 秒。",
+  desc:"白天工程師、夜晚烘豆師，衝就對了。",body:"#6b3f22",dark:"#42250f",accent:"#2e7d6b",skin:"#e8b98a",cd:9}
+];
+var STAGES=[
+ {id:"estate",name:"咖啡莊園",diff:"入門",mult:1,baseSpeed:335,
+  desc:"陽光、咖啡樹與麻布袋，節奏最悠閒。",sky:["#ffd9a0","#ff9e64"],far:"#c97b4a",mid:"#8a5a33",ground:"#6e421c",groundTop:"#a06a35",sun:"#fff3c4"},
+ {id:"roastery",name:"烘豆工坊",diff:"進階",mult:1.2,baseSpeed:365,
+  desc:"烘豆機與管線之間穿梭，分數 ×1.2。",sky:["#4a2c1a","#2a170c"],far:"#5d3a22",mid:"#3d2513",ground:"#2c1a0e",groundTop:"#7a4a24",sun:"#ffb877"},
+ {id:"cafe",name:"手沖咖啡館",diff:"挑戰",mult:1.4,baseSpeed:395,
+  desc:"桌椅與招牌林立的午後咖啡館，分數 ×1.4。",sky:["#f7d9b0","#e8a877"],far:"#b57a52",mid:"#7d4f2e",ground:"#54331a",groundTop:"#96683c",sun:"#fff0d0"},
+ {id:"geisha",name:"藝伎咖啡秘境",diff:"傳說",mult:1.7,baseSpeed:425,
+  desc:"雲霧繚繞的秘境竹林，速度最快、分數 ×1.7。",sky:["#2e2440","#171126"],far:"#4a3a66",mid:"#33254d",ground:"#221738",groundTop:"#5d4a86",sun:"#f4d18a"}
+];
+function charById(id){for(var i=0;i<CHARACTERS.length;i++)if(CHARACTERS[i].id===id)return CHARACTERS[i];return CHARACTERS[0];}
+function stageById(id){for(var i=0;i<STAGES.length;i++)if(STAGES[i].id===id)return STAGES[i];return STAGES[0];}
+
+/* character card art (original SVG bean runners) */
+function charSVG(c,size){
+  var extra="";
+  if(c.id==="soldier")extra='<path d="M14 26 Q40 6 66 26 L66 32 Q40 20 14 32 Z" fill="'+c.accent+'"/><rect x="12" y="30" width="56" height="6" rx="3" fill="'+c.accent+'"/>';
+  if(c.id==="master")extra='<path d="M16 30 Q40 8 64 30 L58 34 Q40 20 22 34 Z" fill="#f5ead9"/><circle cx="40" cy="16" r="5" fill="'+c.accent+'"/>';
+  if(c.id==="geisha")extra='<circle cx="60" cy="22" r="7" fill="'+c.accent+'"/><circle cx="52" cy="15" r="5.5" fill="#e75480"/><circle cx="67" cy="15" r="5" fill="#f4d18a"/><circle cx="60" cy="22" r="2.6" fill="#ffe9bb"/>';
+  if(c.id==="jack")extra='<path d="M15 28 Q40 8 65 28 L65 33 Q40 21 15 33 Z" fill="#263238"/><rect x="38" y="10" width="30" height="6" rx="3" fill="#263238"/><path d="M26 62 Q40 76 54 62 L52 72 Q40 82 28 72 Z" fill="#3a2a1c"/>';
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 80 96" aria-hidden="true">'+
+   '<ellipse cx="40" cy="52" rx="25" ry="33" fill="'+c.body+'"/>'+
+   '<path d="M32 24 C46 38 34 52 42 66 C46 73 44 80 46 84" stroke="'+c.dark+'" stroke-width="4" fill="none" stroke-linecap="round"/>'+
+   extra+
+   '<circle cx="31" cy="46" r="3.4" fill="#241207"/><circle cx="49" cy="46" r="3.4" fill="#241207"/>'+
+   '<circle cx="32.2" cy="44.8" r="1.2" fill="#fff"/><circle cx="50.2" cy="44.8" r="1.2" fill="#fff"/>'+
+   '<path d="M34 58 Q40 63 46 58" stroke="#241207" stroke-width="2.6" fill="none" stroke-linecap="round"/>'+
+   '<circle cx="24" cy="55" r="4" fill="rgba(255,140,110,.55)"/><circle cx="56" cy="55" r="4" fill="rgba(255,140,110,.55)"/>'+
+   '<path d="M16 58 Q6 66 10 74" stroke="'+c.dark+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+   '<path d="M64 58 Q74 50 70 42" stroke="'+c.dark+'" stroke-width="6" fill="none" stroke-linecap="round"/>'+
+   '<path d="M30 84 L24 93" stroke="'+c.dark+'" stroke-width="7" stroke-linecap="round"/>'+
+   '<path d="M50 84 L58 92" stroke="'+c.dark+'" stroke-width="7" stroke-linecap="round"/>'+
+   '</svg>';
+}
+
+/* ================= local store ================= */
+var store={
+  get:function(k,def){try{var v=localStorage.getItem("coffeeRunner."+k);
+    return v?JSON.parse(v):def;}catch(e){return def;}},
+  set:function(k,v){try{localStorage.setItem("coffeeRunner."+k,JSON.stringify(v));}catch(e){}}
+};
+var sel={char:store.get("char","soldier"),stage:store.get("stage","estate")};
+if(!charById(sel.char))sel.char="soldier";
+if(!stageById(sel.stage))sel.stage="estate";
+var best=store.get("best",0)||0;
+var gamesPlayed=store.get("games",0)||0;
+
+/* ================= club: points / tasks / rewards ================= */
+var DAILY_CAP=100,FIRST_FINISH_BONUS=20,SCORE_PER_POINT=100;
+var TASKS=[
+ {id:"game",name:"完成一場跑酷",desc:"把一局跑到結束",points:10,goal:1,unit:"場",
+  progress:function(d){return Math.min(d.games,1);}},
+ {id:"dist",name:"今日累計奔跑 3,000 公尺",desc:"所有局數的距離加總",points:15,goal:3000,unit:"m",
+  progress:function(d){return Math.min(Math.floor(d.distance),3000);}},
+ {id:"score",name:"今日單局分數達到 2,000",desc:"任一局遊戲分數達 2,000 分",points:20,goal:2000,unit:"分",
+  progress:function(d){return Math.min(d.bestScore,2000);}},
+ {id:"combo",name:"達成 Combo ×15",desc:"連續收集 15 次不中斷",points:10,goal:15,unit:"連擊",
+  progress:function(d){return Math.min(d.maxCombo,15);}},
+ {id:"beans",name:"今日收集 80 顆咖啡豆",desc:"金幣不算，只算咖啡豆",points:15,goal:80,unit:"顆",
+  progress:function(d){return Math.min(d.beans,80);}}
+];
+var REWARDS=[
+ {id:"tasting",name:"咖啡試喝體驗",cost:100,desc:"現場試喝一杯當日精選手沖咖啡。",
+  cond:"兌換後 30 天內有效；於愛思咖啡攤位／活動現場出示序號，每人每月限兌換 1 次。"},
+ {id:"drip",name:"濾掛咖啡優惠券",cost:150,desc:"濾掛咖啡任一盒 9 折優惠券。",
+  cond:"兌換後 30 天內有效；單筆訂單限用 1 張，不與其他優惠併用。"},
+ {id:"beans",name:"咖啡豆折價券",cost:300,desc:"咖啡豆商品折抵 NT$50。",
+  cond:"兌換後 30 天內有效；單筆消費滿 NT$500 可用 1 張，不與其他優惠併用。"},
+ {id:"pourover",name:"手沖咖啡體驗",cost:500,desc:"專人帶你完成一次手沖沖煮體驗，含一杯成品咖啡。",
+  cond:"兌換後 60 天內有效；需提前預約場次，每張序號限 1 人參加。"},
+ {id:"limited",name:"限定咖啡商品",cost:800,desc:"限定咖啡商品兌換／優先購買資格（以當期公告品項為準）。",
+  cond:"兌換後 60 天內有效；數量有限，換完為止，品項與領取方式以愛思咖啡公告為準。"}
+];
+function twToday(){
+  try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei",
+    year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}
+  catch(e){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+}
+function addDays(dateStr,n){var p=dateStr.split("-");
+  var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+n));return d.toISOString().slice(0,10);}
+function weekStart(dateStr){var p=dateStr.split("-");
+  var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));
+  var dow=d.getUTCDay();return addDays(dateStr,dow===0?-6:1-dow);}
+function randCode(prefix){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",out="",buf=new Uint32Array(8),i;
+  if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(buf);
+  else for(i=0;i<8;i++)buf[i]=Math.floor(Math.random()*4294967296);
+  for(i=0;i<8;i++){if(i===4)out+="-";out+=chars[buf[i]%chars.length];}
+  return prefix+"-"+out;
+}
+function freshDaily(date){return{date:date,games:0,distance:0,bestScore:0,maxCombo:0,beans:0,
+  firstClaimed:false,pointsEarned:0,tasksClaimed:{}};}
+var club=store.get("club",null);
+if(!club||typeof club!=="object"){
+  club={nickname:"",points:0,totalEarned:0,daily:freshDaily(twToday()),history:[],redemptions:[]};
+}
+if(!Array.isArray(club.pending))club.pending=[];
+if(typeof club.cloudId!=="string")club.cloudId="";
+if(!Array.isArray(club.history))club.history=[];
+if(!Array.isArray(club.redemptions))club.redemptions=[];
+function saveClub(){store.set("club",club);}
+function ensureToday(){var t=twToday();
+  if(!club.daily||club.daily.date!==t){club.daily=freshDaily(t);saveClub();}
+  return club.daily;}
+function tasksDoneCount(d){return TASKS.filter(function(t){return t.progress(d)>=t.goal;}).length;}
+function settleClub(score,distance,beans,maxCombo){
+  var d=ensureToday(),detail=[],raw=0;
+  d.games++;d.distance+=distance;d.beans+=beans;
+  if(score>d.bestScore)d.bestScore=score;
+  if(maxCombo>d.maxCombo)d.maxCombo=maxCombo;
+  var byScore=Math.floor(score/SCORE_PER_POINT);
+  if(byScore>0){detail.push({label:"遊戲分數換算（每 "+SCORE_PER_POINT+" 分 = 1 積分）",points:byScore});raw+=byScore;}
+  if(!d.firstClaimed){d.firstClaimed=true;
+    detail.push({label:"每日首次完成遊戲獎勵",points:FIRST_FINISH_BONUS});raw+=FIRST_FINISH_BONUS;}
+  TASKS.forEach(function(t){
+    if(t.progress(d)>=t.goal&&!d.tasksClaimed[t.id]){
+      d.tasksClaimed[t.id]=true;
+      detail.push({label:"每日任務完成："+t.name,points:t.points});raw+=t.points;
+    }});
+  var room=Math.max(0,DAILY_CAP-d.pointsEarned);
+  var granted=Math.min(raw,room),capped=raw-granted;
+  d.pointsEarned+=granted;club.points+=granted;club.totalEarned+=granted;
+  club.history.push({date:d.date,score:score,distance:Math.floor(distance),
+    beans:beans,maxCombo:maxCombo,points:granted});
+  if(club.history.length>365)club.history=club.history.slice(-365);
+  saveClub();
+  return{detail:detail,raw:raw,granted:granted,capped:capped,
+    todayEarned:d.pointsEarned,balance:club.points};
+}
+</script>
+<script>
+"use strict";
+/* ================= Supabase cloud (nickname members) =================
+   REST + publishable (public) key; tables members / game_records /
+   coupons shared with the other 愛思咖啡 games. Nickname-only, no
+   password, scores are NOT server-verified. Every cloud call falls
+   back to the local copy and queues for retry. */
+var SB_URL="https://pxdzcielkurgzmxpgshn.supabase.co";
+var SB_KEY="sb_publishable_KsNiNYZBBo7MhWx58qu5oA_4CliNd8s";
+var cloud={status:"checking",lastError:"",board:null,boardAt:0,boardLoading:false};
+function sbFetch(path,opts){
+  opts=opts||{};
+  var ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},9000):null;
+  var headers={"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY};
+  if(opts.body!==undefined)headers["Content-Type"]="application/json";
+  if(opts.prefer)headers["Prefer"]=opts.prefer;
+  return fetch(SB_URL+"/rest/v1/"+path,{
+    method:opts.method||"GET",headers:headers,
+    body:opts.body!==undefined?JSON.stringify(opts.body):undefined,
+    signal:ctrl?ctrl.signal:undefined
+  }).then(function(res){
+    if(timer)clearTimeout(timer);
+    return res.text().then(function(text){
+      var data=null;try{data=text?JSON.parse(text):null;}catch(e){}
+      if(!res.ok){
+        var err=new Error((data&&(data.message||data.hint))||("HTTP "+res.status));
+        err.status=res.status;throw err;
+      }
+      cloud.status="ok";cloud.lastError="";renderCloudStatus();
+      return data;
+    });
+  },function(err){if(timer)clearTimeout(timer);throw err;});
+}
+function cloudFail(err){
+  cloud.status="off";
+  cloud.lastError=(err&&err.message)?err.message:String(err||"連線失敗");
+  renderCloudStatus();
+}
+function renderCloudStatus(){
+  var tag=$("cloudTag"),banner=$("cloudBanner");
+  if(tag){
+    if(cloud.status==="ok"){tag.className="cloud-tag ok";tag.textContent="已串接 Supabase 雲端會員";}
+    else if(cloud.status==="off"){tag.className="cloud-tag";tag.textContent="雲端暫時連不上 · 本機模式";}
+    else{tag.className="cloud-tag";tag.textContent="雲端連線確認中…";}
+  }
+  if(banner){
+    if(cloud.status==="ok"){
+      banner.className="banner ok";
+      banner.innerHTML="<b>已串接 Supabase（暱稱會員），雲端連線正常。</b>"+
+        "遊戲紀錄、排行榜與兌換序號會同步到雲端；本機也保留一份，雲端連不上時自動改用本機模式並待同步。"+
+        "暱稱會員沒有密碼、不是正式登入，分數未經伺服器驗證，請勿在暱稱填寫個人資料。";
+    }else if(cloud.status==="off"){
+      banner.className="banner";
+      banner.innerHTML="<b>已串接 Supabase（暱稱會員），但雲端目前連不上，已保留本機版。</b>"+
+        "暱稱、積分、任務與兌換照常運作並存在這台裝置，待同步的紀錄會在雲端恢復後補上傳"+
+        (club.pending.length?"（目前待同步 "+club.pending.length+" 筆）":"")+"。排行榜先顯示本機紀錄。";
+    }else{
+      banner.className="banner";banner.textContent="雲端連線確認中…";
+    }
+  }
+}
+function memberPayload(){
+  return{nickname:club.nickname,games_played:gamesPlayed,best_score:best,
+    total_points:club.totalEarned,available_points:club.points};
+}
+function cloudEnsureMember(){
+  if(!club.nickname)return Promise.resolve(null);
+  if(club.cloudId){
+    return sbFetch("members?id=eq."+encodeURIComponent(club.cloudId),
+      {method:"PATCH",body:memberPayload(),prefer:"return=minimal"})
+      .then(function(){return club.cloudId;});
+  }
+  return sbFetch("members",{method:"POST",body:memberPayload(),prefer:"return=representation"})
+    .then(function(rows){
+      if(rows&&rows[0]&&rows[0].id){club.cloudId=rows[0].id;saveClub();renderMember();return club.cloudId;}
+      throw new Error("雲端會員建立失敗");
+    });
+}
+function queuePending(item){
+  club.pending.push(item);
+  if(club.pending.length>60)club.pending=club.pending.slice(-60);
+  saveClub();renderCloudStatus();
+}
+function cloudUploadRecord(rec){
+  return cloudEnsureMember().then(function(memberId){
+    /* game_records.lines is reused for run distance (meters) in this game */
+    var body={member_id:memberId||null,score:rec.score,lines:rec.distance,
+      max_combo:rec.maxCombo,points_earned:rec.points};
+    return sbFetch("game_records",{method:"POST",body:body,prefer:"return=minimal"});
+  });
+}
+function cloudUploadCoupon(rec){
+  return cloudEnsureMember().then(function(memberId){
+    var body={member_id:memberId||null,reward_name:rec.name,code:rec.code,
+      points_spent:rec.cost,redeemed:false,redeemed_at:null};
+    return sbFetch("coupons",{method:"POST",body:body,prefer:"return=minimal"})
+      .catch(function(err){if(err&&err.status===409)return null;throw err;});
+  });
+}
+var flushing=false;
+function cloudFlushPending(){
+  if(flushing||!club.pending.length)return Promise.resolve();
+  flushing=true;
+  var item=club.pending[0];
+  var job=item.type==="coupon"?cloudUploadCoupon(item.rec):cloudUploadRecord(item.rec);
+  return job.then(function(){
+    club.pending.shift();saveClub();flushing=false;renderCloudStatus();
+    return cloudFlushPending();
+  }).catch(function(err){flushing=false;cloudFail(err);});
+}
+function cloudAfterGame(score,distance,maxCombo,points){
+  var note=$("rCloud");
+  var rec={score:score,distance:Math.floor(distance),maxCombo:maxCombo,points:points};
+  if(!club.nickname){
+    if(note)note.textContent="雲端同步：尚未設定暱稱，本局先保留本機；到「會員中心」設定暱稱後，之後的紀錄會上傳 Supabase 並登上雲端排行榜。";
+    queuePending({type:"record",rec:rec});
+    return;
+  }
+  cloudUploadRecord(rec).then(function(){
+    if(note)note.textContent="雲端同步：本局紀錄已上傳 Supabase（暱稱會員："+club.nickname+"）。";
+    cloud.board=null;
+  }).catch(function(err){
+    cloudFail(err);queuePending({type:"record",rec:rec});
+    if(note)note.textContent="雲端同步：目前連不上 Supabase，本局已保留本機並排入待同步，雲端恢復後會自動補上傳。";
+  });
+}
+function twRangeIso(fromDate,toDate){
+  return{from:fromDate+"T00:00:00+08:00",to:addDays(toDate,1)+"T00:00:00+08:00"};
+}
+function aggregateBoard(rows){
+  var by={};
+  (rows||[]).forEach(function(r){
+    var name=(r.members&&r.members.nickname)||"未命名會員";
+    var key=r.member_id||name;
+    if(!by[key])by[key]={name:name,best:0,points:0,games:0,
+      me:!!(club.cloudId&&r.member_id===club.cloudId)};
+    by[key].best=Math.max(by[key].best,r.score||0);
+    by[key].points+=(r.points_earned||0);by[key].games++;
+  });
+  return Object.keys(by).map(function(k){return by[k];})
+    .sort(function(a,b){return b.best-a.best||b.points-a.points;}).slice(0,10);
+}
+function fetchRecords(fromDate,toDate){
+  var q="game_records?select=score,points_earned,member_id,members(nickname)&order=score.desc&limit=500";
+  if(fromDate){var rg=twRangeIso(fromDate,toDate);
+    q+="&created_at=gte."+encodeURIComponent(rg.from)+"&created_at=lt."+encodeURIComponent(rg.to);}
+  return sbFetch(q);
+}
+function cloudFetchBoard(force){
+  if(cloud.boardLoading)return Promise.resolve(cloud.board);
+  if(cloud.board&&!force&&Date.now()-cloud.boardAt<60000)return Promise.resolve(cloud.board);
+  cloud.boardLoading=true;
+  var today=twToday(),ws=weekStart(today),we=addDays(ws,6);
+  return Promise.all([
+    fetchRecords(today,today),fetchRecords(ws,we),fetchRecords(null,null),
+    sbFetch("members?select=nickname,best_score,total_points,available_points&order=total_points.desc&limit=10")
+  ]).then(function(res){
+    cloud.boardLoading=false;
+    cloud.board={today:aggregateBoard(res[0]),week:aggregateBoard(res[1]),
+      all:aggregateBoard(res[2]),
+      points:(res[3]||[]).map(function(m){
+        return{name:m.nickname||"未命名會員",best:m.best_score||0,
+          points:m.total_points||0,available:m.available_points||0,
+          me:!!(club.nickname&&m.nickname===club.nickname)};})};
+    cloud.boardAt=Date.now();
+    return cloud.board;
+  }).catch(function(err){cloud.boardLoading=false;cloudFail(err);return null;});
+}
+function cloudProbe(){
+  return sbFetch("members?select=id&limit=1")
+    .then(function(){return cloudFlushPending();})
+    .catch(function(err){cloudFail(err);});
+}
+
+/* ================= UI: pickers / member / board ================= */
+function renderPickers(){
+  $("charGrid").innerHTML=CHARACTERS.map(function(c){
+    return '<button type="button" class="pick'+(sel.char===c.id?" on":"")+'" data-char="'+c.id+'" aria-pressed="'+(sel.char===c.id)+'">'+
+      '<span class="badge" aria-hidden="true">已選擇</span><span class="art">'+charSVG(c,72)+'</span>'+
+      '<span class="nm" style="display:block">'+esc(c.name)+'</span>'+
+      '<span class="sk" style="display:block">技能：'+esc(c.skillName)+'</span>'+
+      '<span class="ds" style="display:block">'+esc(c.desc)+'</span></button>';
+  }).join("");
+  $("stageGrid").innerHTML=STAGES.map(function(s){
+    return '<button type="button" class="pick'+(sel.stage===s.id?" on":"")+'" data-stage="'+s.id+'" aria-pressed="'+(sel.stage===s.id)+'">'+
+      '<span class="badge" aria-hidden="true">已選擇</span>'+
+      '<span class="stageart" style="display:block;background:linear-gradient(180deg,'+s.sky[0]+','+s.sky[1]+')">'+
+      '<b style="width:26px;height:26px;right:14px;top:10px;background:'+s.sun+'"></b>'+
+      '<b style="width:90px;height:44px;left:-18px;bottom:8px;background:'+s.mid+';border-radius:50% 50% 0 0"></b>'+
+      '<b style="width:110px;height:34px;right:-24px;bottom:8px;background:'+s.far+';border-radius:50% 50% 0 0"></b><i></i></span>'+
+      '<span class="nm" style="display:block">'+esc(s.name)+'</span>'+
+      '<span class="sk" style="display:block">'+esc(s.diff)+' · 分數 ×'+s.mult+'</span>'+
+      '<span class="ds" style="display:block">'+esc(s.desc)+'</span></button>';
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-char]"),function(b){
+    b.addEventListener("click",function(){sel.char=b.getAttribute("data-char");
+      store.set("char",sel.char);renderPickers();refreshStartOverlay();resetIdleScene();});
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-stage]"),function(b){
+    b.addEventListener("click",function(){sel.stage=b.getAttribute("data-stage");
+      store.set("stage",sel.stage);renderPickers();refreshStartOverlay();resetIdleScene();});
+  });
+  $("skillName").textContent=charById(sel.char).skillName;
+}
+function renderStrip(){
+  var d=ensureToday();
+  $("stripBest").textContent=fmt(best);
+  $("stripPoints").textContent=fmt(club.points);
+  $("stripName").textContent=club.nickname||"未設定";
+  $("stripToday").textContent=d.pointsEarned+"/"+DAILY_CAP;
+}
+function renderMember(){
+  var d=ensureToday();
+  renderStrip();
+  $("mcSub").textContent=club.nickname
+    ?(club.cloudId
+      ?"目前暱稱："+club.nickname+"（雲端會員 ID "+club.cloudId.slice(0,8)+"…）玩遊戲累積積分換咖啡獎勵。暱稱會公開顯示在排行榜。"
+      :"目前暱稱："+club.nickname+"（雲端會員建立中／待同步）玩遊戲累積積分換咖啡獎勵。")
+    :"設定暱稱後建立雲端會員，玩遊戲累積會員積分換咖啡獎勵。暱稱會公開顯示在排行榜，請勿填寫真實姓名、電話等個人資料。";
+  if(document.activeElement!==$("nickInput"))$("nickInput").value=club.nickname||"";
+  $("mcPoints").textContent=fmt(club.points);
+  $("mcTotal").textContent=fmt(club.totalEarned);
+  $("mcGames").textContent=fmt(gamesPlayed);
+  $("mcBest").textContent=fmt(best);
+  var html="<h3>每日任務 · "+esc(d.date)+"（台灣時間）</h3>"+
+    '<p class="hint">任務每天台灣時間 00:00 重置，完成一局後自動結算發放。遊戲分數與會員積分分開計算（每 '+
+    SCORE_PER_POINT+" 分 = 1 積分，每日首次完成額外 +"+FIRST_FINISH_BONUS+"）。</p>"+
+    '<p>今日已得 <b style="color:var(--gold2)">'+d.pointsEarned+"</b> / "+DAILY_CAP+
+    ' 積分（每日上限）· 可用積分 <b style="color:var(--gold2)">'+club.points+"</b> · 任務完成 "+
+    tasksDoneCount(d)+"/"+TASKS.length+"</p>"+
+    '<div class="bar"><i style="width:'+Math.min(100,d.pointsEarned/DAILY_CAP*100)+'%"></i></div>';
+  TASKS.forEach(function(t){
+    var p=t.progress(d),done=p>=t.goal;
+    html+='<div class="task"><div class="info"><div class="tn">'+esc(t.name)+"</div>"+
+      '<div class="td">'+esc(t.desc)+" · 進度 "+fmt(p)+" / "+fmt(t.goal)+" "+esc(t.unit)+"</div>"+
+      '<div class="bar"><i style="width:'+Math.min(100,p/t.goal*100)+'%"></i></div></div>'+
+      (done?'<span class="done">已完成 +'+t.points+"</span>"
+           :'<span class="tp">+'+t.points+" 積分</span>")+"</div>";
+  });
+  $("tasksCard").innerHTML=html;
+  $("rewardGrid").innerHTML=REWARDS.map(function(r){
+    var afford=club.points>=r.cost;
+    return '<div class="reward"><div class="rn">'+esc(r.name)+'</div>'+
+      '<div class="rc">'+r.cost+" 積分</div><p>"+esc(r.desc)+"</p><p>"+esc(r.cond)+"</p>"+
+      '<button type="button" data-reward="'+r.id+'"'+(afford?"":" disabled")+">"+
+      (afford?"立即兌換":"積分不足（還差 "+(r.cost-club.points)+"）")+"</button></div>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-reward]"),function(b){
+    b.addEventListener("click",function(){redeem(b.getAttribute("data-reward"));});
+  });
+  if(!club.redemptions.length){
+    $("myCoupons").innerHTML='<div class="empty">還沒有兌換券。累積積分後到上方兌換第一張吧！</div>';
+  }else{
+    $("myCoupons").innerHTML=club.redemptions.slice().reverse().map(function(r){
+      return '<div class="coupon"><div><b>'+esc(r.name)+'</b></div>'+
+        '<div class="code">'+esc(r.code)+"</div>"+
+        '<div class="meta">兌換日期 '+esc(r.date)+" · 使用 "+r.cost+" 積分 · 有效期限至 "+esc(r.expires)+
+        "<br>"+esc(r.cond)+"<br>狀態："+(r.synced?"已寫入雲端，待現場核銷":"本機保留，待同步雲端")+"</div></div>";
+    }).join("");
+  }
+}
+function redeem(id){
+  var r=null;REWARDS.forEach(function(x){if(x.id===id)r=x;});
+  if(!r)return;
+  if(club.points<r.cost){toast("積分不足，還差 "+(r.cost-club.points)+" 積分");return;}
+  club.points-=r.cost;
+  var days=(r.id==="pourover"||r.id==="limited")?60:30;
+  var rec={name:r.name,cost:r.cost,code:randCode("EYES"),date:twToday(),
+    expires:addDays(twToday(),days),cond:r.cond,synced:false};
+  club.redemptions.push(rec);saveClub();renderMember();
+  toast("兌換成功！序號 "+rec.code);
+  if(!club.nickname){
+    queuePending({type:"coupon",rec:rec});
+    toast("已兌換（本機保留）。設定暱稱後序號會同步到雲端。");
+    return;
+  }
+  cloudUploadCoupon(rec).then(function(){
+    rec.synced=true;saveClub();renderMember();
+  }).catch(function(err){
+    cloudFail(err);queuePending({type:"coupon",rec:rec});
+    toast("雲端連不上，兌換券已保留本機並待同步。");
+  });
+}
+var boardPeriod="today";
+function localBoard(period){
+  var today=twToday(),from=period==="today"?today:(period==="week"?weekStart(today):"0000-01-01");
+  var rows=club.history.filter(function(h){return h.date>=from&&h.date<=today;});
+  if(!rows.length&&period!=="points")return[];
+  var b=Math.max.apply(null,rows.map(function(h){return h.score;}).concat([0]));
+  var p=rows.reduce(function(a,h){return a+h.points;},0);
+  return[{name:club.nickname||"我（本機）",best:b,points:p,games:rows.length,me:true}];
+}
+function renderBoard(){
+  var body=$("boardBody");
+  function draw(rows,isPoints,local){
+    $("boardHint").textContent=local
+      ?"雲端目前連不上，先顯示本機紀錄；恢復後重新整理即可看到雲端排行榜。"
+      :"雲端排行榜（Supabase）：依各會員在期間內的單局最高分排序，只顯示公開暱稱。";
+    if(!rows||!rows.length){
+      body.innerHTML='<div class="empty">這個期間還沒有紀錄。<br>跑完一局，你就有機會登上排行榜！</div>';return;
+    }
+    var html='<table class="board"><thead><tr><th>排名</th><th>暱稱</th>'+
+      '<th class="num">'+(isPoints?"累積積分":"最高分")+'</th><th class="num">'+
+      (isPoints?"可用積分":"期間積分")+"</th></tr></thead><tbody>";
+    rows.forEach(function(r,i){
+      html+='<tr'+(r.me?' class="me"':"")+'><td class="'+(i===0?"rank1":"")+'">'+(i+1)+"</td>"+
+        "<td>"+esc(r.name)+(r.me?"（我）":"")+"</td>"+
+        '<td class="num">'+fmt(isPoints?r.points:r.best)+"</td>"+
+        '<td class="num">'+fmt(isPoints?(r.available||0):r.points)+"</td></tr>";
+    });
+    body.innerHTML=html+"</tbody></table>";
+  }
+  if(cloud.board){draw(cloud.board[boardPeriod],boardPeriod==="points",false);return;}
+  body.innerHTML='<div class="empty">載入雲端排行榜中…</div>';
+  cloudFetchBoard(false).then(function(board){
+    if(board)draw(board[boardPeriod],boardPeriod==="points",false);
+    else if(boardPeriod==="points")
+      draw([{name:club.nickname||"我（本機）",best:best,points:club.totalEarned,available:club.points,me:true}],true,true);
+    else draw(localBoard(boardPeriod),false,true);
+  });
+}
+/* tabs */
+function showPage(name){
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
+    b.classList.toggle("on",b.getAttribute("data-page")===name);});
+  Array.prototype.forEach.call(document.querySelectorAll("section.page"),function(s){
+    s.classList.toggle("on",s.id==="page-"+name);});
+  if(name==="member")renderMember();
+  if(name==="board")renderBoard();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+Array.prototype.forEach.call(document.querySelectorAll(".tabs button"),function(b){
+  b.addEventListener("click",function(){showPage(b.getAttribute("data-page"));});
+});
+Array.prototype.forEach.call(document.querySelectorAll("#boardTabs button"),function(b){
+  b.addEventListener("click",function(){
+    boardPeriod=b.getAttribute("data-board");
+    Array.prototype.forEach.call(document.querySelectorAll("#boardTabs button"),function(x){
+      x.classList.toggle("on",x===b);});
+    renderBoard();
+  });
+});
+$("btnBoardRefresh").addEventListener("click",function(){
+  cloud.board=null;$("boardBody").innerHTML='<div class="empty">重新載入中…</div>';renderBoard();
+});
+$("nickForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var name=$("nickInput").value.trim().slice(0,16);
+  if(!name){$("nickMsg").textContent="請先輸入暱稱。";return;}
+  var changed=club.nickname!==name;
+  club.nickname=name;
+  if(changed)club.cloudId=""; /* new nickname = new cloud member row */
+  saveClub();renderMember();
+  $("nickMsg").textContent="暱稱已儲存，正在同步雲端會員…";
+  cloudEnsureMember().then(function(){
+    $("nickMsg").textContent="雲端會員已建立／同步完成（"+name+"）。之後的遊戲紀錄會上傳並登上排行榜。";
+    cloud.board=null;renderMember();
+    return cloudFlushPending();
+  }).catch(function(err){
+    cloudFail(err);
+    $("nickMsg").textContent="暱稱已存在本機，但雲端目前連不上；恢復後會自動同步。";
+  });
+});
+$("helpChars").innerHTML=CHARACTERS.map(function(c){
+  return "· <b>"+esc(c.name)+"</b>："+esc(c.skill);}).join("<br>");
+$("helpStages").innerHTML=STAGES.map(function(s){
+  return "· <b>"+esc(s.name)+"</b>（"+esc(s.diff)+"，分數 ×"+s.mult+"）："+esc(s.desc);}).join("<br>");
+</script>
+<script>
+"use strict";
+/* ================= game engine ================= */
+var W=960,H=540,GROUND=452; /* W narrows on phones so sprites stay readable */
+var cv=$("game"),ctx=cv.getContext("2d");
+var G=null;
+function newGame(){
+  var c=charById(sel.char),s=stageById(sel.stage);
+  return{
+    state:"idle",char:c,stage:s,time:0,scroll:0,shake:0,
+    speed:s.baseSpeed,distance:0,score:0,beans:0,coins:0,
+    combo:0,maxCombo:0,comboTimer:0,
+    px:190,py:GROUND,vy:0,jumps:0,slideTimer:0,runPhase:0,
+    obstacles:[],items:[],particles:[],floaters:[],
+    spawnIn:s.baseSpeed*1.5,itemIn:1.1,lastType:"",
+    shield:c.id==="master",magnet:0,star:0,gold:0,dash:0,invincible:0,skillCd:0,
+    keys:{left:false,right:false,down:false},settled:false
+  };
+}
+G=newGame();
+function resetIdleScene(){
+  if(G.state==="running"||G.state==="paused")return;
+  var keep=G.state;G=newGame();G.state=keep==="over"?"over":"idle";
+  updateHUD();
+}
+function comboMult(){return Math.min(3,1+Math.floor(G.combo/10)*0.5);}
+function playerBox(){
+  var sliding=G.slideTimer>0&&G.py>=GROUND-1;
+  var w=sliding?72:46,h=sliding?48:92;
+  return{x:G.px-w/2+7,y:G.py-h+6,w:w-14,h:h-8,sliding:sliding};
+}
+function refreshStartOverlay(){
+  var c=charById(sel.char),s=stageById(sel.stage);
+  $("ovStartTitle").textContent=c.name+" × "+s.name;
+  $("ovStartDesc").textContent="技能「"+c.skillName+"」："+c.skill+" 關卡分數 ×"+s.mult+"。";
+  $("skillName").textContent=c.skillName;
+}
+/* ---- sound (WebAudio, no assets) ---- */
+var audioCtx=null,soundOn=store.get("sound",true)!==false;
+function beep(freq,dur,type,vol,when){
+  if(!soundOn)return;
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var t=audioCtx.currentTime+(when||0);
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(vol||0.08,t);
+    g.gain.exponentialRampToValueAtTime(0.001,t+(dur||0.12));
+    o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+(dur||0.12)+0.02);
+  }catch(e){}
+}
+function sndJump(){beep(420,0.14,"sine",0.07);beep(660,0.12,"sine",0.05,0.05);}
+function sndCollect(){var f=720+Math.min(G.combo,30)*18;beep(f,0.09,"triangle",0.07);}
+function sndCoin(){beep(990,0.09,"square",0.04);beep(1320,0.14,"square",0.04,0.07);}
+function sndPower(){[660,880,1100].forEach(function(f,i){beep(f,0.13,"triangle",0.07,i*0.07);});}
+function sndHit(){beep(160,0.3,"sawtooth",0.1);beep(90,0.4,"sawtooth",0.09,0.08);}
+function sndSkill(){beep(520,0.12,"triangle",0.08);beep(780,0.16,"triangle",0.08,0.08);}
+function renderSoundBtn(){$("btnSound").textContent=soundOn?"音效開":"音效關";}
+$("btnSound").addEventListener("click",function(){
+  soundOn=!soundOn;store.set("sound",soundOn);renderSoundBtn();
+  if(soundOn)sndCollect();
+});
+
+/* ---- flow ---- */
+function startGame(){
+  G=newGame();G.state="running";
+  $("ovStart").classList.remove("on");
+  $("ovPause").classList.remove("on");
+  $("ovOver").classList.remove("on");
+  $("btnPause").textContent="暫停";
+  spawnItemPattern(W+260);
+  addFloater(G.px+120,GROUND-190,"出發！","#f0c877",34);
+  beep(523,0.12,"triangle",0.08);beep(784,0.18,"triangle",0.08,0.11);
+  updateHUD();
+  $("gameBox").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function pauseGame(){
+  if(G.state!=="running")return;
+  G.state="paused";$("ovPause").classList.add("on");$("btnPause").textContent="繼續";
+}
+function resumeGame(){
+  if(G.state!=="paused")return;
+  G.state="running";$("ovPause").classList.remove("on");$("btnPause").textContent="暫停";
+}
+function endGame(reason){
+  if(G.settled)return;
+  G.settled=true;G.state="over";
+  var score=Math.floor(G.score);
+  var isRecord=score>best;
+  if(isRecord){best=score;store.set("best",best);}
+  gamesPlayed++;store.set("games",gamesPlayed);
+  var settle=settleClub(score,G.distance,G.beans,G.maxCombo);
+  $("ovOverTitle").textContent=reason==="quit"?"本局結算":"撞到了！本局結算";
+  $("ovRecord").style.display=isRecord?"block":"none";
+  $("rScore").textContent=fmt(score);
+  $("rDist").textContent=fmt(G.distance)+" m";
+  $("rBest").textContent=fmt(best);
+  $("rDetail").textContent="咖啡豆 "+fmt(G.beans)+" 顆 · 金幣 "+fmt(G.coins)+
+    " 枚 · 最高 Combo ×"+G.maxCombo+" · "+G.char.name+" × "+G.stage.name;
+  var html=settle.detail.map(function(d){
+    return "<div><span>"+esc(d.label)+"</span><b>+"+d.points+" 積分</b></div>";}).join("");
+  if(settle.capped>0)html+="<div><span>今日積分上限 "+DAILY_CAP+"（超出部分不發放）</span><b>-"+settle.capped+"</b></div>";
+  html+="<div><span>本局獲得會員積分</span><b>+"+settle.granted+"</b></div>"+
+        "<div><span>今日已得 / 可用積分餘額</span><b>"+settle.todayEarned+" / "+DAILY_CAP+" · "+settle.balance+"</b></div>";
+  $("rSettle").innerHTML=html;
+  $("ovOver").classList.add("on");
+  $("btnPause").textContent="暫停";
+  renderMember();updateHUD();
+  cloudAfterGame(score,G.distance,G.maxCombo,settle.granted);
+  if(isRecord){[784,988,1175,1568].forEach(function(f,i){beep(f,0.16,"triangle",0.08,i*0.1);});}
+}
+$("btnStart").addEventListener("click",startGame);
+$("btnAgain").addEventListener("click",startGame);
+$("btnResume").addEventListener("click",resumeGame);
+$("btnQuit").addEventListener("click",function(){
+  $("ovPause").classList.remove("on");endGame("quit");});
+$("btnPause").addEventListener("click",function(){
+  if(G.state==="running")pauseGame();else if(G.state==="paused")resumeGame();});
+$("btnChange").addEventListener("click",function(){
+  $("ovOver").classList.remove("on");$("ovStart").classList.add("on");
+  G=newGame();refreshStartOverlay();updateHUD();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+$("btnToBoard").addEventListener("click",function(){showPage("board");});
+$("btnShare").addEventListener("click",function(){
+  var text="我在愛思咖啡 COFFEE OF EYES《跑跑咖啡人》用「"+G.char.name+"」跑了 "+
+    fmt(G.distance)+" 公尺、拿下 "+fmt(G.score)+" 分（最高 Combo ×"+G.maxCombo+
+    "，關卡："+G.stage.name+"）！尋你所愛，愛你所思——換你來挑戰，看看誰跑得更遠！";
+  function done(){toast("成績分享文已複製，貼到 Threads／Facebook 邀朋友挑戰吧！");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallbackCopy(text);done();});
+  }else{fallbackCopy(text);done();}
+});
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;
+  ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+  ta.select();try{document.execCommand("copy");}catch(e){}
+  document.body.removeChild(ta);
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden&&G.state==="running")pauseGame();});
+
+/* ---- actions ---- */
+function doJump(){
+  if(G.state!=="running")return;
+  if(G.py>=GROUND-1){
+    G.vy=-1180;G.jumps=1;G.slideTimer=0;sndJump();burst(G.px,GROUND,6,"#d9a84e");
+  }else if(G.char.id==="soldier"&&G.jumps<2){
+    G.vy=-1060;G.jumps=2;sndJump();burst(G.px,G.py,10,"#f0c877");
+    addFloater(G.px,G.py-120,"二段跳！","#f0c877",20);
+  }
+}
+function doSlide(){
+  if(G.state!=="running")return;
+  if(G.py<GROUND-1){G.vy=Math.max(G.vy,1550);G.slideTimer=0.7;}
+  else G.slideTimer=G.char.id==="master"?0.95:0.65;
+  beep(240,0.1,"sine",0.05);
+}
+function doSkill(){
+  if(G.state!=="running"||G.skillCd>0)return;
+  var id=G.char.id;
+  G.skillCd=G.char.cd;sndSkill();
+  if(id==="soldier"){
+    G.vy=-1480;G.jumps=1;G.slideTimer=0;
+    burst(G.px,G.py,14,"#f0c877");addFloater(G.px,G.py-130,"高跳躍！","#f0c877",22);
+  }else if(id==="master"){
+    G.shield=true;addFloater(G.px,G.py-130,"水幕護盾！","#9fd8e8",22);
+    burst(G.px,G.py-50,16,"#9fd8e8");
+  }else if(id==="geisha"){
+    G.gold=5;G.magnet=Math.max(G.magnet,5);
+    addFloater(G.px,G.py-130,"黃金時刻！","#ffd97a",22);burst(G.px,G.py-50,20,"#ffd97a");
+  }else if(id==="jack"){
+    G.dash=1.6;addFloater(G.px,G.py-130,"烘豆衝刺！","#ffb877",22);
+    burst(G.px-20,G.py-40,18,"#ff9d5c");
+  }
+  updateHUD();
+}
+function burst(x,y,n,color){
+  for(var i=0;i<n;i++)G.particles.push({x:x,y:y,vx:rand(-160,160),vy:rand(-220,40),
+    life:rand(0.35,0.8),t:0,color:color,r:rand(2.5,5.5)});
+}
+function addFloater(x,y,text,color,size){
+  G.floaters.push({x:x,y:y,text:text,color:color,size:size||18,t:0,life:1.05});
+}
+
+/* ---- spawning ---- */
+function spawnObstacle(){
+  var overhead=Math.random()<0.36&&G.lastType!=="overhead2";
+  if(overhead){
+    var w=rand(96,150);
+    G.obstacles.push({type:"overhead",x:W+40,w:w,top:GROUND-202,bottom:GROUND-78});
+    G.lastType=G.lastType==="overhead"?"overhead2":"overhead";
+  }else{
+    var tall=Math.random()<0.3;
+    G.obstacles.push({type:"ground",x:W+40,w:tall?rand(52,64):rand(56,80),
+      h:tall?rand(84,98):rand(54,76),variant:Math.floor(rand(0,3))});
+    G.lastType="ground";
+  }
+}
+function spawnItemPattern(x){
+  var roll=Math.random();
+  var i;
+  if(roll<0.14){ /* power-up */
+    var kinds=["magnet","shield","star"];
+    G.items.push({kind:kinds[Math.floor(rand(0,3))],x:x,y:GROUND-rand(90,190),r:19,taken:false,vx:0,vy:0});
+    return;
+  }
+  if(roll<0.34){ /* coin line / arc */
+    var cy=Math.random()<0.5?GROUND-52:GROUND-168;
+    for(i=0;i<4;i++)G.items.push({kind:"coin",x:x+i*48,y:cy-Math.sin(i/3*Math.PI)*26,r:14,taken:false,vx:0,vy:0});
+    return;
+  }
+  if(roll<0.68){ /* bean arc (jump to collect) */
+    for(i=0;i<7;i++){var p=i/6;
+      G.items.push({kind:"bean",x:x+i*46,y:GROUND-56-Math.sin(p*Math.PI)*150,r:13,taken:false,vx:0,vy:0});}
+    return;
+  }
+  /* bean line, low or high */
+  var ly=Math.random()<0.55?GROUND-46:GROUND-150;
+  for(i=0;i<6;i++)G.items.push({kind:"bean",x:x+i*46,y:ly,r:13,taken:false,vx:0,vy:0});
+}
+
+/* ---- update ---- */
+function collectItem(it){
+  it.taken=true;
+  G.combo++;G.comboTimer=G.char.id==="geisha"?4.5:3;
+  if(G.combo>G.maxCombo)G.maxCombo=G.combo;
+  var mult=comboMult()*G.stage.mult*(G.star>0?2:1);
+  if(it.kind==="bean"||it.kind==="coin"){
+    var base=it.kind==="bean"?10:30;
+    if(G.char.id==="geisha")base*=2;
+    if(G.gold>0)base*=2;
+    var pts=Math.round(base*mult);
+    G.score+=pts;
+    if(it.kind==="bean"){G.beans++;sndCollect();}else{G.coins++;sndCoin();}
+    addFloater(it.x,it.y-24,"+"+pts,it.kind==="coin"?"#ffd97a":"#f5ead9",17);
+    burst(it.x,it.y,5,it.kind==="coin"?"#ffd97a":"#c98a4b");
+  }else{
+    sndPower();
+    if(it.kind==="magnet"){G.magnet=6;addFloater(it.x,it.y-28,"磁鐵！","#ff9d8a",21);}
+    if(it.kind==="shield"){G.shield=true;addFloater(it.x,it.y-28,"護盾！","#9fd8e8",21);}
+    if(it.kind==="star"){G.star=6;addFloater(it.x,it.y-28,"黃金星 ×2！","#ffd97a",21);}
+    burst(it.x,it.y,14,"#ffd97a");
+  }
+  if(G.combo>0&&G.combo%10===0)
+    addFloater(G.px,G.py-150,"Combo ×"+G.combo+"！倍率 ×"+comboMult(),"#ffb347",24);
+}
+function hitObstacle(ob){
+  if(G.dash>0){
+    ob.dead=true;var pts=Math.round(60*G.stage.mult*(G.star>0?2:1));
+    G.score+=pts;addFloater(ob.x,GROUND-120,"撞碎 +"+pts,"#ffb877",20);
+    burst(ob.x+(ob.w||50)/2,GROUND-50,22,"#c98a4b");beep(200,0.15,"square",0.07);
+    return;
+  }
+  if(G.invincible>0)return;
+  if(G.shield){
+    G.shield=false;G.invincible=1.6;ob.dead=true;G.shake=0.35;
+    G.combo=Math.floor(G.combo/2);
+    addFloater(G.px,G.py-150,"護盾擋下了！","#9fd8e8",23);
+    burst(G.px,G.py-50,20,"#9fd8e8");sndHit();
+    return;
+  }
+  G.shake=0.6;burst(G.px,G.py-50,26,"#ff9d8a");sndHit();
+  endGame("hit");
+}
+function update(dt){
+  G.time+=dt;
+  if(G.state==="idle"){G.scroll+=55*dt;G.runPhase+=dt*9;updateFx(dt);return;}
+  if(G.state!=="running"){updateFx(dt);return;}
+  var dashBoost=G.dash>0?260:0;
+  G.speed=Math.min(G.stage.baseSpeed+400,G.stage.baseSpeed+G.distance*0.16);
+  var effSpeed=G.speed+dashBoost;
+  G.scroll+=effSpeed*dt;
+  G.distance+=effSpeed*dt/45;
+  G.score+=(effSpeed*dt/45)*2*G.stage.mult*(G.star>0?2:1);
+  G.runPhase+=dt*(9+effSpeed/55);
+  /* timers */
+  ["magnet","star","gold","dash","invincible","skillCd"].forEach(function(k){
+    if(G[k]>0)G[k]=Math.max(0,G[k]-dt);});
+  if(G.combo>0){G.comboTimer-=dt;if(G.comboTimer<=0)G.combo=0;}
+  if(G.shake>0)G.shake=Math.max(0,G.shake-dt);
+  /* horizontal move */
+  var move=0;
+  if(G.keys.left)move-=1;
+  if(G.keys.right)move+=1;
+  G.px=clamp(G.px+move*360*dt,86,Math.min(436,W-170));
+  /* vertical physics */
+  if(G.py<GROUND||G.vy<0){
+    G.vy+=2600*dt;G.py+=G.vy*dt;
+    if(G.py>=GROUND){G.py=GROUND;G.vy=0;G.jumps=0;burst(G.px,GROUND,5,"#c9b299");}
+  }
+  if(G.slideTimer>0&&G.py>=GROUND-1){
+    G.slideTimer-=dt;
+    if(G.keys.down)G.slideTimer=Math.max(G.slideTimer,0.25);
+    if(Math.random()<0.5)G.particles.push({x:G.px-30,y:GROUND-4,vx:rand(-90,-30),
+      vy:rand(-60,-10),life:0.4,t:0,color:"#c9b299",r:rand(2,4)});
+  }
+  /* spawning */
+  G.spawnIn-=effSpeed*dt;
+  if(G.spawnIn<=0){
+    spawnObstacle();
+    G.spawnIn=effSpeed*rand(1.18,1.75);
+  }
+  G.itemIn-=dt;
+  if(G.itemIn<=0){
+    var blocked=G.obstacles.some(function(o){return o.x>W-60;});
+    if(blocked)G.itemIn=0.35;
+    else{spawnItemPattern(W+50);G.itemIn=rand(1.7,3.1);}
+  }
+  /* obstacles */
+  var box=playerBox();
+  G.obstacles.forEach(function(ob){
+    ob.x-=effSpeed*dt;
+    if(ob.dead)return;
+    var ox=ob.x+5,ow=ob.w-10,oy,oh;
+    if(ob.type==="ground"){oy=GROUND-ob.h+5;oh=ob.h-5;}
+    else{oy=ob.top;oh=ob.bottom-ob.top;}
+    if(box.x<ox+ow&&box.x+box.w>ox&&box.y<oy+oh&&box.y+box.h>oy)hitObstacle(ob);
+  });
+  G.obstacles=G.obstacles.filter(function(o){return !o.dead&&o.x+o.w>-60;});
+  if(G.state!=="running"){updateFx(dt);return;} /* died this frame */
+  /* items */
+  var magnetR=G.magnet>0?235:(G.char.id==="master"?105:0);
+  var cx=G.px,cy=G.py-46;
+  G.items.forEach(function(it){
+    if(it.taken)return;
+    it.x-=effSpeed*dt;
+    var dx=cx-it.x,dy=cy-it.y,dist=Math.sqrt(dx*dx+dy*dy);
+    if(magnetR>0&&dist<magnetR&&dist>1){
+      var pull=620*dt;it.x+=dx/dist*pull;it.y+=dy/dist*pull;
+    }
+    if(dist<it.r+34)collectItem(it);
+  });
+  G.items=G.items.filter(function(it){return !it.taken&&it.x>-50;});
+  updateFx(dt);
+  updateHUD();
+}
+function updateFx(dt){
+  G.particles.forEach(function(p){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=520*dt;});
+  G.particles=G.particles.filter(function(p){return p.t<p.life;});
+  G.floaters.forEach(function(f){f.t+=dt;f.y-=46*dt;});
+  G.floaters=G.floaters.filter(function(f){return f.t<f.life;});
+}
+var hudCache={};
+function setHud(id,val){if(hudCache[id]!==val){hudCache[id]=val;$(id).textContent=val;}}
+function updateHUD(){
+  setHud("hudScore",fmt(G.score));
+  setHud("hudDist",fmt(G.distance));
+  setHud("hudBeans",String(G.beans));
+  setHud("hudCoins",String(G.coins));
+  setHud("hudCombo","×"+G.combo+(G.combo>=10?"（×"+comboMult()+"）":""));
+  $("hudComboWrap").className="stat"+(G.combo>=10?" comboHot":"");
+  var buffs=[];
+  if(G.shield)buffs.push("護盾");
+  if(G.magnet>0)buffs.push("磁鐵 "+Math.ceil(G.magnet)+"s");
+  if(G.star>0)buffs.push("得分×2 "+Math.ceil(G.star)+"s");
+  if(G.gold>0)buffs.push("黃金時刻 "+Math.ceil(G.gold)+"s");
+  if(G.dash>0)buffs.push("衝刺中！");
+  var b=$("hudBuff");
+  if(buffs.length){b.style.display="";setHud("hudBuff",buffs.join(" · "));}
+  else b.style.display="none";
+  var sb=$("btnSkill");
+  if(G.skillCd>0){sb.disabled=true;$("skillName").textContent="冷卻 "+Math.ceil(G.skillCd)+"s";}
+  else{sb.disabled=false;$("skillName").textContent=G.char.skillName;}
+}
+</script>
+<script>
+"use strict";
+/* ================= drawing ================= */
+function hash(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x);}
+function rr(x,y,w,h,r){
+  r=Math.min(r,w/2,h/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function ellipse(x,y,rx,ry,rot){ctx.beginPath();ctx.ellipse(x,y,rx,ry,rot||0,0,Math.PI*2);}
+function drawBackground(){
+  var s=G.stage;
+  var grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,s.sky[0]);grad.addColorStop(1,s.sky[1]);
+  ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+  /* sun / moon */
+  ctx.fillStyle=s.sun;ellipse(W-124,92,40,40);ctx.fill();
+  ctx.globalAlpha=0.28;ellipse(W-124,92,62,62);ctx.fill();ctx.globalAlpha=1;
+  if(s.id==="geisha"){ /* stars */
+    ctx.fillStyle="#ffe9bb";
+    for(var i=0;i<46;i++){
+      var sx=(hash(i*3.7)*1400-(G.scroll*0.05)%1400+1400)%1400-200;
+      ctx.globalAlpha=0.35+hash(i)*0.6;
+      ctx.fillRect(sx,hash(i*9.1)*230,2.4,2.4);
+    }
+    ctx.globalAlpha=1;
+  }
+  /* far layer */
+  ctx.fillStyle=s.far;
+  var farOff=G.scroll*0.22,seg=300,start=Math.floor(farOff/seg);
+  for(var k=-1;k<5;k++){
+    var idx=start+k,x=idx*seg-farOff,hgt=120+hash(idx*1.3)*110;
+    if(s.id==="roastery"||s.id==="cafe"){ /* buildings / windows */
+      ctx.fillRect(x,GROUND-hgt-60,seg-26,hgt+60);
+      ctx.fillStyle="rgba(255,214,140,.5)";
+      for(var wy=0;wy<3;wy++)for(var wx=0;wx<4;wx++)
+        if(hash(idx*10+wx*3+wy)>0.45)
+          ctx.fillRect(x+22+wx*62,GROUND-hgt-28+wy*52,30,34);
+      ctx.fillStyle=s.far;
+    }else{ /* hills / misty mountains */
+      ctx.beginPath();ctx.moveTo(x-40,GROUND);
+      ctx.quadraticCurveTo(x+seg/2,GROUND-hgt-90,x+seg+40,GROUND);
+      ctx.closePath();ctx.fill();
+    }
+  }
+  /* mid layer silhouettes */
+  ctx.fillStyle=s.mid;
+  var midOff=G.scroll*0.52,mseg=250,mstart=Math.floor(midOff/mseg);
+  for(var m=-1;m<6;m++){
+    var mi=mstart+m,mx=mi*mseg-midOff+hash(mi*2.9)*70;
+    if(s.id==="estate"){ /* coffee tree */
+      ctx.fillRect(mx+26,GROUND-86,10,86);
+      ellipse(mx+31,GROUND-116,52,42);ctx.fill();
+      ellipse(mx-6,GROUND-92,34,28);ctx.fill();
+      ellipse(mx+68,GROUND-92,34,28);ctx.fill();
+      ctx.fillStyle="#c0392b";
+      for(var b=0;b<7;b++){ellipse(mx-16+hash(mi*7+b)*96,GROUND-140+hash(mi*3+b)*72,4,4);ctx.fill();}
+      ctx.fillStyle=s.mid;
+    }else if(s.id==="roastery"){ /* roaster silhouette */
+      ctx.fillRect(mx,GROUND-58,96,58);
+      ellipse(mx+48,GROUND-96,44,44);ctx.fill();
+      ctx.fillRect(mx+84,GROUND-196,16,116);
+      ctx.globalAlpha=0.35;ctx.fillStyle="#e8dcc8";
+      ellipse(mx+92,GROUND-216-((G.time*22+mi*37)%36),13,10);ctx.fill();
+      ctx.globalAlpha=1;ctx.fillStyle=s.mid;
+    }else if(s.id==="cafe"){ /* pendant lamp + counter */
+      ctx.fillRect(mx,GROUND-64,150,64);
+      ctx.fillRect(mx+70,0,4,120);
+      ctx.beginPath();ctx.moveTo(mx+38,158);ctx.lineTo(mx+106,158);
+      ctx.lineTo(mx+88,116);ctx.lineTo(mx+56,116);ctx.closePath();ctx.fill();
+      ctx.fillStyle="rgba(255,220,150,.85)";ellipse(mx+72,166,13,13);ctx.fill();
+      ctx.fillStyle=s.mid;
+    }else{ /* bamboo */
+      for(var bb=0;bb<4;bb++){
+        var bx=mx+bb*30+hash(mi+bb)*12;
+        ctx.fillRect(bx,GROUND-300-hash(mi*5+bb)*90,9,320);
+        for(var nd=0;nd<5;nd++)ctx.fillRect(bx-2,GROUND-46-nd*62,13,4);
+      }
+    }
+  }
+  /* mist for geisha stage */
+  if(s.id==="geisha"){
+    ctx.fillStyle="rgba(220,205,255,.13)";
+    for(var f=0;f<3;f++){
+      var fx=((f*420-(G.scroll*0.35)%1260)+1260)%1260-160;
+      ellipse(fx,GROUND-70-f*44,220,26);ctx.fill();
+    }
+  }
+  /* ground */
+  ctx.fillStyle=s.ground;ctx.fillRect(0,GROUND,W,H-GROUND);
+  ctx.fillStyle=s.groundTop;ctx.fillRect(0,GROUND,W,12);
+  ctx.fillStyle="rgba(0,0,0,.28)";
+  var goff=G.scroll%92;
+  for(var gx=-92;gx<W+92;gx+=92)ctx.fillRect(gx-goff,GROUND+34,52,7);
+  ctx.fillStyle="rgba(255,255,255,.14)";
+  for(var gx2=-92;gx2<W+92;gx2+=92)ctx.fillRect(gx2-((G.scroll*1)%92)+40,GROUND+62,34,5);
+}
+function drawObstacle(ob){
+  var s=G.stage,x=ob.x;
+  ctx.save();
+  /* soft shadow */
+  ctx.fillStyle="rgba(0,0,0,.25)";
+  ellipse(x+ob.w/2,GROUND+8,ob.w/2,7);ctx.fill();
+  if(ob.type==="ground"){
+    var y=GROUND-ob.h;
+    if(s.id==="estate"){ /* coffee sack */
+      ctx.fillStyle="#b58a56";rr(x,y+12,ob.w,ob.h-12,14);ctx.fill();
+      ctx.fillStyle="#96683c";rr(x+5,y,ob.w-10,20,9);ctx.fill();
+      ctx.strokeStyle="#6e421c";ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(x+6,y+24);ctx.lineTo(x+ob.w-6,y+24);ctx.stroke();
+      ctx.fillStyle="#5d3a1a";ellipse(x+ob.w/2,y+ob.h/2+8,11,15,0.3);ctx.fill();
+      ctx.strokeStyle="#2e1a08";ctx.lineWidth=2.4;
+      ctx.beginPath();ctx.moveTo(x+ob.w/2-4,y+ob.h/2-5);
+      ctx.quadraticCurveTo(x+ob.w/2+6,y+ob.h/2+8,x+ob.w/2-2,y+ob.h/2+21);ctx.stroke();
+    }else if(s.id==="roastery"){ /* mini roaster */
+      ctx.fillStyle="#37474f";rr(x,y+ob.h-24,ob.w,24,5);ctx.fill();
+      ctx.fillStyle="#8a5a2b";ellipse(x+ob.w/2,y+ob.h/2-4,ob.w/2-2,ob.h/2-8);ctx.fill();
+      ctx.strokeStyle="#5d3a1a";ctx.lineWidth=4;
+      ellipse(x+ob.w/2,y+ob.h/2-4,ob.w/2-12,ob.h/2-18);ctx.stroke();
+      ctx.fillStyle="#263238";ellipse(x+ob.w/2,y+ob.h/2-4,7,7);ctx.fill();
+      ctx.fillStyle="#ff9d5c";ellipse(x+ob.w/2,y+ob.h-12,10,5);ctx.fill();
+    }else if(s.id==="cafe"){ /* table + cup stack */
+      ctx.fillStyle="#6e421c";rr(x-4,y+16,ob.w+8,10,4);ctx.fill();
+      ctx.fillRect(x+8,y+26,8,ob.h-26);ctx.fillRect(x+ob.w-16,y+26,8,ob.h-26);
+      ctx.fillStyle="#f5ead9";
+      rr(x+ob.w/2-15,y-4,30,20,5);ctx.fill();
+      ctx.strokeStyle="#c9b299";ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(x+ob.w/2+19,y+6,7,-1.2,1.2);ctx.stroke();
+      ctx.fillStyle="#4a2c14";ellipse(x+ob.w/2,y-2,12,3.4);ctx.fill();
+    }else{ /* stone lantern */
+      ctx.fillStyle="#6b5f86";
+      rr(x+ob.w/2-9,y+22,18,ob.h-22,4);ctx.fill();
+      rr(x+4,y+ob.h-14,ob.w-8,14,4);ctx.fill();
+      ctx.fillStyle="#8a7aa8";rr(x+8,y+8,ob.w-16,26,5);ctx.fill();
+      ctx.beginPath();ctx.moveTo(x-2,y+10);ctx.lineTo(x+ob.w/2,y-10);
+      ctx.lineTo(x+ob.w+2,y+10);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#ffd97a";rr(x+ob.w/2-8,y+14,16,14,3);ctx.fill();
+    }
+  }else{ /* overhead: must slide under */
+    var top=ob.top,bottom=ob.bottom;
+    if(s.id==="estate"){ /* branch */
+      ctx.strokeStyle="#4a2c14";ctx.lineWidth=15;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(x-10,top+16);
+      ctx.quadraticCurveTo(x+ob.w/2,bottom-16,x+ob.w+10,top+10);ctx.stroke();
+      ctx.fillStyle="#4e7a35";
+      for(var i=0;i<8;i++){
+        ellipse(x+8+i*(ob.w-16)/7,bottom-24+Math.sin(i*1.7)*14,19,13,i);ctx.fill();}
+      ctx.fillStyle="#c0392b";
+      for(var j=0;j<6;j++){ellipse(x+16+j*(ob.w-32)/5,bottom-12+hash(j+x)*8,4.5,4.5);ctx.fill();}
+    }else if(s.id==="roastery"){ /* pipe */
+      ctx.fillStyle="#546e7a";rr(x-8,bottom-44,ob.w+16,44,10);ctx.fill();
+      ctx.fillStyle="#37474f";
+      for(var p=0;p<4;p++)ctx.fillRect(x+8+p*(ob.w-16)/3,bottom-44,7,44);
+      ctx.fillRect(x+ob.w/2-5,top,10,bottom-44-top);
+      ctx.fillStyle="rgba(255,255,255,.35)";rr(x-2,bottom-38,ob.w+4,8,4);ctx.fill();
+    }else if(s.id==="cafe"){ /* hanging sign */
+      ctx.strokeStyle="#4a2c14";ctx.lineWidth=4;
+      ctx.beginPath();ctx.moveTo(x+14,top);ctx.lineTo(x+14,bottom-72);
+      ctx.moveTo(x+ob.w-14,top);ctx.lineTo(x+ob.w-14,bottom-72);ctx.stroke();
+      ctx.fillStyle="#2c1c12";rr(x,bottom-72,ob.w,72,10);ctx.fill();
+      ctx.strokeStyle="#d9a84e";ctx.lineWidth=3;rr(x+4,bottom-68,ob.w-8,64,8);ctx.stroke();
+      ctx.fillStyle="#f0c877";ctx.font="900 34px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="center";ctx.textBaseline="middle";
+      ctx.fillText("咖啡",x+ob.w/2,bottom-35);
+    }else{ /* bamboo curtain */
+      ctx.fillStyle="#3d5a34";
+      for(var bb2=0;bb2<Math.floor(ob.w/15);bb2++)
+        ctx.fillRect(x+bb2*15,top+hash(bb2+x)*16,8,bottom-top-10);
+      ctx.fillStyle="#2c4426";ctx.fillRect(x-4,bottom-14,ob.w+8,12);
+    }
+    /* hint arrow */
+    ctx.fillStyle="rgba(255,217,122,.9)";
+    var ay=bottom+16+Math.sin(G.time*6)*3;
+    ctx.beginPath();ctx.moveTo(x+ob.w/2-9,ay);ctx.lineTo(x+ob.w/2+9,ay);
+    ctx.lineTo(x+ob.w/2,ay+12);ctx.closePath();ctx.fill();
+  }
+  ctx.restore();
+}
+function drawItem(it){
+  var bob=Math.sin(G.time*5+it.x*0.05)*3;
+  ctx.save();ctx.translate(it.x,it.y+bob);
+  if(it.kind==="bean"){
+    ctx.rotate(0.35);
+    ctx.fillStyle="#7a4a24";ellipse(0,0,11,14.5);ctx.fill();
+    ctx.strokeStyle="#3a2110";ctx.lineWidth=2.6;
+    ctx.beginPath();ctx.moveTo(-3,-12);ctx.quadraticCurveTo(5,0,-2,12);ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.28)";ellipse(-4,-6,3,5,-0.4);ctx.fill();
+  }else if(it.kind==="coin"){
+    ctx.fillStyle="#f0c877";ellipse(0,0,14,14);ctx.fill();
+    ctx.strokeStyle="#b8860b";ctx.lineWidth=3;ellipse(0,0,10.5,10.5);ctx.stroke();
+    ctx.fillStyle="#8a6210";ctx.font="900 14px sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("$",0,1);
+  }else{
+    ctx.fillStyle="rgba(255,240,200,.92)";ellipse(0,0,19,19);ctx.fill();
+    ctx.strokeStyle="#d9a84e";ctx.lineWidth=3;ellipse(0,0,19,19);ctx.stroke();
+    if(it.kind==="magnet"){
+      ctx.strokeStyle="#c0392b";ctx.lineWidth=7;ctx.lineCap="butt";
+      ctx.beginPath();ctx.arc(0,-2,9,Math.PI,0);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(-9,-2);ctx.lineTo(-9,9);
+      ctx.moveTo(9,-2);ctx.lineTo(9,9);ctx.stroke();
+      ctx.fillStyle="#f5ead9";ctx.fillRect(-12.5,6,7,6);ctx.fillRect(5.5,6,7,6);
+    }else if(it.kind==="shield"){
+      ctx.fillStyle="#4a90b8";
+      ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(10,-8);ctx.lineTo(10,2);
+      ctx.quadraticCurveTo(10,10,0,14);ctx.quadraticCurveTo(-10,10,-10,2);
+      ctx.lineTo(-10,-8);ctx.closePath();ctx.fill();
+      ctx.fillStyle="#cfeaf5";ellipse(-3,-4,3,5,-0.3);ctx.fill();
+    }else{ /* star */
+      ctx.fillStyle="#f4b41a";ctx.beginPath();
+      for(var i=0;i<10;i++){
+        var ang=-Math.PI/2+i*Math.PI/5,rad=i%2?6:13;
+        var px=Math.cos(ang)*rad,py=Math.sin(ang)*rad;
+        if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
+      }
+      ctx.closePath();ctx.fill();
+    }
+  }
+  ctx.restore();
+}
+function drawPlayer(){
+  var c=G.char,sliding=G.slideTimer>0&&G.py>=GROUND-1;
+  var airborne=G.py<GROUND-1;
+  ctx.save();
+  /* shadow */
+  var shScale=clamp(1-(GROUND-G.py)/340,0.35,1);
+  ctx.fillStyle="rgba(0,0,0,.3)";
+  ellipse(G.px,GROUND+9,34*shScale,7*shScale);ctx.fill();
+  if(G.invincible>0&&Math.floor(G.time*14)%2===0)ctx.globalAlpha=0.45;
+  ctx.translate(G.px,G.py);
+  if(G.dash>0){ /* flame trail */
+    ctx.fillStyle="rgba(255,140,60,.55)";
+    ctx.beginPath();ctx.moveTo(-24,-66);ctx.lineTo(-96-rand(0,26),-40);
+    ctx.lineTo(-24,-16);ctx.closePath();ctx.fill();
+  }
+  var legSwing=airborne?0.5:Math.sin(G.runPhase)*17;
+  ctx.strokeStyle=c.dark;ctx.lineWidth=10;ctx.lineCap="round";
+  if(sliding){
+    ctx.beginPath();ctx.moveTo(-6,-16);ctx.lineTo(34,-8);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-12,-10);ctx.lineTo(22,-2);ctx.stroke();
+  }else{
+    ctx.beginPath();ctx.moveTo(-4,-26);ctx.lineTo(-4+legSwing,airborne?-8:0);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(8,-26);ctx.lineTo(8-legSwing,airborne?-14:0);ctx.stroke();
+  }
+  /* body */
+  ctx.save();
+  if(sliding){ctx.translate(2,-26);ctx.rotate(-1.15);}
+  else ctx.translate(0,-58+(airborne?0:Math.abs(Math.sin(G.runPhase))*3));
+  ctx.rotate(sliding?0:0.1);
+  ctx.fillStyle=c.body;ellipse(0,0,27,35,0.12);ctx.fill();
+  ctx.strokeStyle=c.dark;ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(-8,-30);
+  ctx.quadraticCurveTo(8,-8,-2,12);ctx.quadraticCurveTo(-6,22,-3,31);ctx.stroke();
+  if(c.id==="master"||c.id==="jack"){ /* apron */
+    ctx.fillStyle=c.id==="master"?"#f5ead9":"#2e7d6b";
+    ctx.beginPath();ctx.moveTo(-15,-4);ctx.lineTo(17,-4);ctx.lineTo(13,30);
+    ctx.lineTo(-11,30);ctx.closePath();ctx.fill();
+  }
+  if(c.id==="geisha"){ /* kimono collar */
+    ctx.strokeStyle=c.accent;ctx.lineWidth=6;
+    ctx.beginPath();ctx.moveTo(-13,-16);ctx.lineTo(2,4);ctx.lineTo(15,-16);ctx.stroke();
+    ctx.fillStyle="#ffd97a";ellipse(0,16,9,7);ctx.fill();
+  }
+  if(c.id==="soldier"){ /* scarf */
+    ctx.fillStyle=c.accent;rr(-19,-20,38,10,5);ctx.fill();
+    ctx.beginPath();ctx.moveTo(-16,-12);ctx.lineTo(-34-Math.sin(G.runPhase)*4,-2);
+    ctx.lineTo(-14,-2);ctx.closePath();ctx.fill();
+  }
+  /* arms */
+  ctx.strokeStyle=c.dark;ctx.lineWidth=9;
+  var armSwing=airborne?-16:Math.sin(G.runPhase)*13;
+  ctx.beginPath();ctx.moveTo(14,-8);ctx.lineTo(28,-8-armSwing);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(-16,-6);ctx.lineTo(-28,-6+armSwing);ctx.stroke();
+  /* face */
+  ctx.fillStyle="#241207";
+  ellipse(6,-16,3.6,4.4);ctx.fill();ellipse(19,-16,3.6,4.4);ctx.fill();
+  ctx.fillStyle="#fff";ellipse(7.4,-17.6,1.3,1.6);ctx.fill();ellipse(20.4,-17.6,1.3,1.6);ctx.fill();
+  ctx.strokeStyle="#241207";ctx.lineWidth=2.8;
+  ctx.beginPath();ctx.arc(12,-7,6,0.25,Math.PI-0.6);ctx.stroke();
+  ctx.fillStyle="rgba(255,140,110,.55)";ellipse(-2,-8,5,3.6);ctx.fill();
+  /* accessories */
+  if(c.id==="soldier"){
+    ctx.fillStyle=c.accent;
+    ctx.beginPath();ctx.arc(2,-30,21,Math.PI,0);ctx.closePath();ctx.fill();
+    rr(8,-33,30,7,3.5);ctx.fill();
+    ctx.fillStyle="#ffd97a";ellipse(2,-44,4,4);ctx.fill();
+  }else if(c.id==="master"){
+    ctx.fillStyle="#f5ead9";
+    ctx.beginPath();ctx.arc(2,-28,20,Math.PI,0);ctx.closePath();ctx.fill();
+    rr(-18,-31,42,7,3.5);ctx.fill();
+    ctx.fillStyle=c.accent;ellipse(2,-46,5,5);ctx.fill();
+  }else if(c.id==="geisha"){
+    ctx.fillStyle="#2c1c12";ellipse(-6,-32,17,12,-0.3);ctx.fill();
+    ctx.fillStyle=c.accent;ellipse(15,-40,8,8);ctx.fill();
+    ctx.fillStyle="#e75480";ellipse(7,-46,6,6);ctx.fill();
+    ctx.fillStyle="#ffd97a";ellipse(22,-46,5.5,5.5);ctx.fill();
+    ctx.fillStyle="#ffe9bb";ellipse(15,-40,3,3);ctx.fill();
+    ctx.strokeStyle="#d9a84e";ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(18,-34);ctx.lineTo(22,-18);ctx.stroke();
+    ctx.fillStyle="#ffd97a";ellipse(22,-15,3,4.4);ctx.fill();
+  }else{ /* jack: cap + beard */
+    ctx.fillStyle="#263238";
+    ctx.beginPath();ctx.arc(2,-30,21,Math.PI,0);ctx.closePath();ctx.fill();
+    rr(10,-34,32,7,3.5);ctx.fill();
+    ctx.fillStyle="#3a2a1c";
+    ctx.beginPath();ctx.moveTo(-6,2);ctx.quadraticCurveTo(12,22,26,0);
+    ctx.quadraticCurveTo(20,14,10,15);ctx.quadraticCurveTo(0,14,-6,2);ctx.fill();
+  }
+  ctx.restore();
+  /* shield bubble */
+  if(G.shield){
+    ctx.strokeStyle="rgba(159,216,232,.9)";ctx.lineWidth=3.4;
+    ctx.fillStyle="rgba(159,216,232,.14)";
+    ellipse(2,-48,52,58);ctx.fill();ctx.stroke();
+    ctx.strokeStyle="rgba(255,255,255,.65)";ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(2,-48,44,-2.4,-1.5);ctx.stroke();
+  }
+  ctx.restore();
+}
+function draw(){
+  ctx.save();
+  if(G.shake>0)ctx.translate(rand(-7,7)*G.shake*2,rand(-5,5)*G.shake*2);
+  drawBackground();
+  G.items.forEach(drawItem);
+  G.obstacles.forEach(drawObstacle);
+  drawPlayer();
+  G.particles.forEach(function(p){
+    ctx.globalAlpha=1-p.t/p.life;ctx.fillStyle=p.color;
+    ellipse(p.x,p.y,p.r,p.r);ctx.fill();});
+  ctx.globalAlpha=1;
+  ctx.textAlign="center";ctx.textBaseline="middle";
+  G.floaters.forEach(function(f){
+    ctx.globalAlpha=1-f.t/f.life;
+    ctx.font="900 "+f.size+"px 'Noto Sans TC',sans-serif";
+    ctx.strokeStyle="rgba(20,10,4,.75)";ctx.lineWidth=4;
+    ctx.strokeText(f.text,f.x,f.y);
+    ctx.fillStyle=f.color;ctx.fillText(f.text,f.x,f.y);
+  });
+  ctx.globalAlpha=1;
+  /* speed lines at high speed */
+  if(G.state==="running"&&G.speed>600){
+    ctx.strokeStyle="rgba(255,255,255,.18)";ctx.lineWidth=3;
+    for(var i=0;i<6;i++){
+      var ly=60+hash(i*3.3+Math.floor(G.time*9))*330;
+      var lx=((hash(i*7.1)*1200-G.scroll*1.6)%1200+1200)%1200-120;
+      ctx.beginPath();ctx.moveTo(lx,ly);ctx.lineTo(lx+70,ly);ctx.stroke();
+    }
+  }
+  ctx.restore();
+  /* combo timer bar */
+  if(G.state==="running"&&G.combo>=3){
+    var frac=clamp(G.comboTimer/(G.char.id==="geisha"?4.5:3),0,1);
+    ctx.fillStyle="rgba(0,0,0,.4)";rr(W/2-90,14,180,10,5);ctx.fill();
+    ctx.fillStyle="#ffb347";rr(W/2-90,14,180*frac,10,5);ctx.fill();
+  }
+}
+var lastTs=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  var dt=Math.min(0.033,lastTs?(ts-lastTs)/1000:0.016);
+  lastTs=ts;
+  update(dt);
+  draw();
+}
+
+/* ================= input ================= */
+function isTyping(){var a=document.activeElement;
+  return a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA");}
+document.addEventListener("keydown",function(ev){
+  if(isTyping())return;
+  var k=ev.key;
+  var gameKeys=["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "];
+  if(gameKeys.indexOf(k)>=0)ev.preventDefault();
+  if(ev.repeat&&k!=="ArrowDown"&&k!=="s"&&k!=="S")return;
+  if(k==="ArrowUp"||k==="w"||k==="W"||k===" ")doJump();
+  else if(k==="ArrowDown"||k==="s"||k==="S"){G.keys.down=true;doSlide();}
+  else if(k==="ArrowLeft"||k==="a"||k==="A")G.keys.left=true;
+  else if(k==="ArrowRight"||k==="d"||k==="D")G.keys.right=true;
+  else if(k==="x"||k==="X"||k==="j"||k==="J")doSkill();
+  else if(k==="p"||k==="P"||k==="Escape"){
+    if(G.state==="running")pauseGame();else if(G.state==="paused")resumeGame();}
+  else if(k==="Enter"){
+    if($("ovStart").classList.contains("on")&&$("page-game").classList.contains("on"))startGame();
+    else if($("ovOver").classList.contains("on"))startGame();
+  }
+});
+document.addEventListener("keyup",function(ev){
+  var k=ev.key;
+  if(k==="ArrowDown"||k==="s"||k==="S")G.keys.down=false;
+  if(k==="ArrowLeft"||k==="a"||k==="A")G.keys.left=false;
+  if(k==="ArrowRight"||k==="d"||k==="D")G.keys.right=false;
+});
+function bindHold(id,onDown,onUp){
+  var el=$(id);
+  function down(ev){ev.preventDefault();el.classList.add("held");onDown();}
+  function up(ev){el.classList.remove("held");if(onUp)onUp();}
+  el.addEventListener("pointerdown",down);
+  el.addEventListener("pointerup",up);
+  el.addEventListener("pointerleave",up);
+  el.addEventListener("pointercancel",up);
+  el.addEventListener("contextmenu",function(ev){ev.preventDefault();});
+}
+bindHold("btnLeft",function(){G.keys.left=true;G.px=clamp(G.px-24,86,Math.min(436,W-170));},
+  function(){G.keys.left=false;});
+bindHold("btnRight",function(){G.keys.right=true;G.px=clamp(G.px+24,86,Math.min(436,W-170));},
+  function(){G.keys.right=false;});
+bindHold("btnJump",function(){doJump();});
+bindHold("btnSlide",function(){G.keys.down=true;doSlide();},
+  function(){G.keys.down=false;});
+bindHold("btnSkill",function(){doSkill();});
+/* swipe / tap on canvas */
+var touchStart=null;
+cv.addEventListener("pointerdown",function(ev){
+  touchStart={x:ev.clientX,y:ev.clientY,t:Date.now()};});
+cv.addEventListener("pointerup",function(ev){
+  if(!touchStart)return;
+  var dx=ev.clientX-touchStart.x,dy=ev.clientY-touchStart.y;
+  touchStart=null;
+  if(G.state!=="running")return;
+  if(Math.abs(dx)<24&&Math.abs(dy)<24){doJump();return;}
+  if(Math.abs(dy)>=Math.abs(dx)){if(dy<0)doJump();else doSlide();}
+  else G.px=clamp(G.px+(dx>0?110:-110),86,Math.min(436,W-170));
+});
+cv.addEventListener("touchmove",function(ev){ev.preventDefault();},{passive:false});
+
+/* ================= init ================= */
+function fitCanvas(){
+  W=window.innerWidth<720?560:960;
+  if(cv.width!==W)cv.width=W;
+}
+fitCanvas();
+window.addEventListener("resize",fitCanvas);
+renderPickers();
+refreshStartOverlay();
+renderMember();
+renderCloudStatus();
+renderSoundBtn();
+updateHUD();
+requestAnimationFrame(loop);
+cloudProbe();
+/* read-only handle for automated playability checks */
+window.CoffeeRunner={getState:function(){
+  return{state:G.state,score:Math.floor(G.score),distance:Math.floor(G.distance),
+    beans:G.beans,coins:G.coins,combo:G.combo,speed:Math.round(G.speed),
+    char:G.char.id,stage:G.stage.id,cloud:cloud.status,best:best};}};
+</script>
+</body>
+</html>
